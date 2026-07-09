@@ -34,7 +34,8 @@ function render(set) {
     .join("");
 
   if (location.hash) {
-    const target = document.querySelector(location.hash);
+    // 카드 id가 "1-1-29"처럼 숫자로 시작해 CSS 선택자(querySelector)로는 못 씀 (SyntaxError) — id 값으로 직접 조회.
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (target) {
       target.classList.add("highlight");
       target.scrollIntoView({ block: "center" });

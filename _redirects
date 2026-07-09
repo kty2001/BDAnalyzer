@@ -1,2 +1,9 @@
 # index.html을 직접 요청해도 루트 경로로 정리해서 URL을 하나로 유지한다.
 /index.html   /   301
+
+# 배포 디렉터리에 같이 올라가는 저장소 메타 파일(README, 원자료 md, 빌드 스크립트)은
+# 실제 사이트 이용에 필요 없고 내부 설계/원자료 내용이 그대로 노출되므로 직접 접근을 막는다.
+# (robots.txt로 검색 노출은 막았지만, URL을 직접 요청하는 것 자체는 별도로 차단해야 함)
+/README.md                    /404.html   404
+/data/data_description.md     /404.html   404
+/scripts/*                    /404.html   404

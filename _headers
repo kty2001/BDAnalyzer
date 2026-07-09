@@ -1,0 +1,9 @@
+# manifest.webmanifest의 Content-Type을 명시 (호스트가 확장자를 못 알아채면
+# application/octet-stream으로 내려가 PWA 설치가 인식되지 않을 수 있음)
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+
+# 서비스 워커 스크립트는 CDN/브라우저에 오래 캐시되면 배포한 새 버전이
+# 늦게 반영되므로 항상 재검증하도록 강제한다.
+/sw.js
+  Cache-Control: no-cache
