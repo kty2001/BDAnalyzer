@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BDAnalyzer 플래시카드</title>
+<meta name="theme-color" content="#3457d5" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <h1>빅데이터분석기사 플래시카드</h1>
+  </div>
+
+  <form class="search-form" action="search.html" method="get">
+    <input type="search" name="q" placeholder="용어 검색 (예: 오버샘플링)" aria-label="용어 검색" />
+    <button class="btn btn-primary" type="submit">검색</button>
+  </form>
+
+  <section class="progress-summary" id="progress-summary" aria-live="polite">
+    <div class="overall">불러오는 중...</div>
+  </section>
+
+  <div class="quick-actions">
+    <a class="btn" href="study.html?mode=review" id="review-link">전체 오답노트</a>
+    <a class="btn" href="study.html?mode=random">전체 무작위 학습</a>
+  </div>
+
+  <div id="sets-container">
+    <p class="empty-state">불러오는 중...</p>
+  </div>
+</div>
+
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

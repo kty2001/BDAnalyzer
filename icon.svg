@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="24" fill="#3457d5" />
+  <rect x="24" y="40" width="80" height="52" rx="8" fill="#ffffff" opacity="0.95" />
+  <rect x="34" y="34" width="80" height="52" rx="8" fill="#ffffff" />
+  <text x="74" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#3457d5">BDA</text>
+</svg>

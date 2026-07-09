@@ -1,0 +1,19 @@
+{
+  "name": "BDAnalyzer 플래시카드",
+  "short_name": "BDA카드",
+  "description": "빅데이터분석기사 시험 대비 용어 암기 플래시카드",
+  "start_url": "index.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#3457d5",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
