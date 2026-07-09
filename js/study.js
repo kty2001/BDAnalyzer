@@ -50,8 +50,8 @@ function buildDeck(data) {
 
 function renderModeLinks(id, current) {
   modeLinksEl.innerHTML = `
-    <a href="study.html?set=${encodeURIComponent(id)}" class="${current === "all" ? "active" : ""}">전체 학습</a>
-    <a href="study.html?set=${encodeURIComponent(id)}&mode=wrong" class="${current === "wrong" ? "active" : ""}">오답만</a>
+    <a href="/pages/study.html?set=${encodeURIComponent(id)}" class="${current === "all" ? "active" : ""}">전체 학습</a>
+    <a href="/pages/study.html?set=${encodeURIComponent(id)}&mode=wrong" class="${current === "wrong" ? "active" : ""}">오답만</a>
   `;
 }
 
@@ -110,7 +110,7 @@ function renderEmpty(message) {
   appEl.innerHTML = `
     <div class="empty-state">
       <p>${escapeHtml(message)}</p>
-      <a class="btn btn-primary" href="index.html">홈으로</a>
+      <a class="btn btn-primary" href="/index.html">홈으로</a>
     </div>`;
 }
 
@@ -122,7 +122,7 @@ function renderFinished() {
       <div class="score">이번 학습: 아는 카드 ${known}개 · 모르는 카드 ${unknown}개</div>
       <div class="summary-actions">
         ${unknown > 0 ? `<button class="btn btn-dontknow" id="btn-retry-wrong">오답만 다시 풀기</button>` : ""}
-        <a class="btn btn-primary" href="index.html">홈으로</a>
+        <a class="btn btn-primary" href="/index.html">홈으로</a>
       </div>
     </div>`;
   const retryBtn = document.getElementById("btn-retry-wrong");

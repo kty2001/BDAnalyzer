@@ -46,7 +46,7 @@ function renderEmpty(message) {
   appEl.innerHTML = `
     <div class="empty-state">
       <p>${escapeHtml(message)}</p>
-      <a class="btn btn-primary" href="index.html">홈으로</a>
+      <a class="btn btn-primary" href="/index.html">홈으로</a>
     </div>`;
 }
 

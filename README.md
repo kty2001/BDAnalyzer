@@ -69,34 +69,36 @@
 
 **MPA(Multi-Page App)**: 화면마다 실제 `.html` 파일을 두고, 세트 구분이나 모드 같은 파라미터는 쿼리스트링으로 전달한다. 라우터 코드가 필요 없고 브라우저 뒤로/앞으로 가기가 그냥 동작하는 대신, 화면 전환 시 새로고침이 발생한다 (진행률은 `localStorage`에 저장되므로 새로고침으로 유실되지 않음 — 위 논의 참고).
 
+홈(`index.html`)만 루트에 두고 나머지 화면은 `pages/`에 모아, 루트 디렉토리가 앱 파일로 어수선해지지 않도록 정리했다. 어느 페이지에서 로드되든 경로가 꼬이지 않도록 CSS/JS/manifest·페이지 간 링크는 전부 루트 기준 절대경로(`/css/...`, `/js/...`, `/pages/...`)로 통일했다.
+
 ```
-index.html                    → 홈: 과목별 진행률 요약 + 전체 세트 목록 + 검색/오답노트/전체학습 진입점
-search.html?q=...             → 전역 검색 결과
-study.html?set=1-1            → 학습 화면(플립): "1-1" 세트 카드 학습
-study.html?set=1-1&mode=wrong → 학습 화면(플립): 해당 세트의 오답 카드만
-study.html?mode=review        → 학습 화면(플립): 전체 세트 통합 오답노트
-study.html?mode=random        → 학습 화면(플립): 전체 카드 무작위 학습
-list.html?set=1-1             → 리스트 훑어보기 화면: "1-1" 세트를 목록으로 스캔
+/index.html                          → 홈: 과목별 진행률 요약 + 전체 세트 목록 + 검색/오답노트/전체학습 진입점
+/pages/search.html?q=...             → 전역 검색 결과
+/pages/study.html?set=1-1            → 학습 화면(플립): "1-1" 세트 카드 학습
+/pages/study.html?set=1-1&mode=wrong → 학습 화면(플립): 해당 세트의 오답 카드만
+/pages/study.html?mode=review        → 학습 화면(플립): 전체 세트 통합 오답노트
+/pages/study.html?mode=random        → 학습 화면(플립): 전체 카드 무작위 학습
+/pages/list.html?set=1-1             → 리스트 훑어보기 화면: "1-1" 세트를 목록으로 스캔
 ```
 
-**설계 포인트**: 카드 id가 `세트id-순번`(예: `1-1-29`) 형식이라 카드 하나만 봐도 원래 속한 세트를 역으로 알 수 있다. 이 덕분에 학습 화면(`study.html`)을 "세트 하나"가 아니라 **임의의 카드 배열**을 받는 공용 화면으로 만들면, 쿼리스트링(`set=`/`mode=review`/`mode=random`)으로 카드 목록만 다르게 구성해서 하나의 `study.html` + `study.js`를 그대로 재사용할 수 있다 (오답노트/전체 무작위 학습을 위해 별도 파일을 새로 만들 필요가 없음). 진행 상태를 저장할 때도 카드 id에서 세트id를 파싱해 항상 원래 세트의 진행률 데이터에 기록하므로, 오답노트/랜덤 학습 중에 "아는 카드"로 바꾸면 세트별·과목별 진행률에도 바로 반영된다.
+**설계 포인트**: 카드 id가 `세트id-순번`(예: `1-1-29`) 형식이라 카드 하나만 봐도 원래 속한 세트를 역으로 알 수 있다. 이 덕분에 학습 화면(`pages/study.html`)을 "세트 하나"가 아니라 **임의의 카드 배열**을 받는 공용 화면으로 만들면, 쿼리스트링(`set=`/`mode=review`/`mode=random`)으로 카드 목록만 다르게 구성해서 하나의 `study.html` + `study.js`를 그대로 재사용할 수 있다 (오답노트/전체 무작위 학습을 위해 별도 파일을 새로 만들 필요가 없음). 진행 상태를 저장할 때도 카드 id에서 세트id를 파싱해 항상 원래 세트의 진행률 데이터에 기록하므로, 오답노트/랜덤 학습 중에 "아는 카드"로 바꾸면 세트별·과목별 진행률에도 바로 반영된다.
 
 ### 화면별 설계
 
-**홈** `index.html`
+**홈** `/index.html`
 - 상단: 과목 4개 단위 진행률 요약 바 + 전체 진행률(예: "518개 중 213개 학습")
-- 검색창(제출 시 `search.html?q=...`로 이동), "전체 오답노트"(`study.html?mode=review`), "전체 무작위 학습"(`study.html?mode=random`) 진입 버튼
-- 과목별로 그룹핑해 10개 세트를 리스트/카드로 표시 (세트 제목, 카드 수, 진행률 %), 세트별로 "학습(플립)"(`study.html?set=...`) / "목록 보기"(`list.html?set=...`) 두 진입점 제공
+- 검색창(제출 시 `/pages/search.html?q=...`로 이동), "전체 오답노트"(`/pages/study.html?mode=review`), "전체 무작위 학습"(`/pages/study.html?mode=random`) 진입 버튼
+- 과목별로 그룹핑해 10개 세트를 리스트/카드로 표시 (세트 제목, 카드 수, 진행률 %), 세트별로 "학습(플립)"(`/pages/study.html?set=...`) / "목록 보기"(`/pages/list.html?set=...`) 두 진입점 제공
 
-**검색 화면** `search.html`
+**검색 화면** `/pages/search.html`
 - 입력창에 타이핑하면 전체 카드의 용어(front)·정의(back) 기준으로 실시간 필터링 (페이지 이동 없이 같은 화면에서 JS로 필터링)
-- 결과 목록 클릭 시 해당 카드가 속한 세트의 `list.html?set=...#카드id`로 이동(앵커로 위치 스크롤)
+- 결과 목록 클릭 시 해당 카드가 속한 세트의 `/pages/list.html?set=...#카드id`로 이동(앵커로 위치 스크롤)
 
-**리스트/훑어보기 화면** `list.html?set=1-1`
+**리스트/훑어보기 화면** `/pages/list.html?set=1-1`
 - 세트의 모든 카드를 용어-정의 쌍으로 목록 표시 (뒤집기 없이 바로 노출), 힌트는 접어두고 필요 시 펼쳐보기
 - 빠른 스캔 목적이므로 진행률 기록은 하지 않음 (읽기 전용)
 
-**학습 화면 (플래시카드 플립)** `study.html` — `set=`/`mode=review`/`mode=random` 공용
+**학습 화면 (플래시카드 플립)** `/pages/study.html` — `set=`/`mode=review`/`mode=random` 공용
 - 상단: 제목(세트명 / "오답노트" / "전체 무작위 학습"), 현재 위치(예: "12 / 68"), 홈으로 가기
 - 중앙 카드: 클릭 또는 스페이스바로 뒤집기 (앞면 ↔ 뒷면). 힌트가 있는 카드는 뒷면에 "두문자 힌트 보기" 토글 버튼 노출
 - 하단 컨트롤: 이전/다음, 셔플 on/off, "아는 카드"(오른쪽 스와이프/버튼) / "모르는 카드"(왼쪽 스와이프/버튼)
@@ -116,35 +118,44 @@ list.html?set=1-1             → 리스트 훑어보기 화면: "1-1" 세트를
 
 - `known` / `unknown` / `null`(미학습) 세 가지 상태만 관리
 - 세트 진행률(%) = `known` 개수 ÷ 세트 전체 카드 수, 과목 진행률 = 해당 과목 소속 세트들의 합산
-- 전체 통합 오답노트(`study.html?mode=review`)는 모든 세트를 순회하며 `unknown` 카드만 모아 구성 — 별도 저장 없이 매번 `bda-progress`에서 계산
+- 전체 통합 오답노트(`/pages/study.html?mode=review`)는 모든 세트를 순회하며 `unknown` 카드만 모아 구성 — 별도 저장 없이 매번 `bda-progress`에서 계산
 - 스키마가 단순해 향후 서버 동기화(Cloudflare KV 등)로 옮기더라도 그대로 재사용 가능
 
-### 예상 파일 구조
+### 파일 구조
 
-MPA라 라우터(`app.js`)가 필요 없다. HTML 파일마다 자기 화면 전용 스크립트 하나를 `<script type="module">`로 붙이고, 여러 화면에서 같이 쓰는 로직(`data.js`, `progress.js`)은 import해서 공유한다.
+MPA라 라우터(`app.js`)가 필요 없다. HTML 파일마다 자기 화면 전용 스크립트 하나를 `<script type="module">`로 붙이고, 여러 화면에서 같이 쓰는 로직(`data.js`, `progress.js`)은 import해서 공유한다. 루트에는 `index.html`과 호스팅·크롤러 설정 파일만 남기고, 나머지 화면은 `pages/`에 모아 루트가 앱 파일로 지저분해지지 않도록 정리했다.
 
 ```
 /
-├── index.html          # 홈
-├── search.html          # 전역 검색
-├── study.html            # 플래시카드 플립 학습 (세트/오답노트/전체 무작위 공용)
-├── list.html              # 세트 리스트/훑어보기
-├── manifest.webmanifest   # PWA 매니페스트
-├── sw.js                    # 서비스 워커 (정적 자산 + flashcards.json 캐싱)
+├── index.html             # 홈 (루트 필수)
+├── 404.html                # Cloudflare Pages가 자동으로 인식하는 404 페이지
+├── robots.txt                # 크롤러 전체 차단 (개인 학습용, PDF 원자료 기반 콘텐츠라 색인 비공개)
+├── _redirects                 # Cloudflare Pages 리다이렉트 규칙 (/index.html → /)
+├── manifest.webmanifest         # PWA 매니페스트 (루트 유지 - scope가 사이트 전체를 덮도록)
+├── sw.js                          # 서비스 워커 (루트 필수 - 스코프가 origin 전체여야 하므로)
+├── icons/
+│   └── icon.svg                 # PWA 아이콘
+├── pages/
+│   ├── search.html               # 전역 검색
+│   ├── study.html                 # 플래시카드 플립 학습 (세트/오답노트/전체 무작위 공용)
+│   └── list.html                   # 세트 리스트/훑어보기
 ├── css/
-│   └── style.css          # 공용 스타일 (전체 페이지 공유)
+│   └── style.css                # 공용 스타일 (전체 페이지 공유)
 ├── js/
-│   ├── data.js            # flashcards.json fetch/캐시 (공용)
-│   ├── progress.js        # localStorage 진행률 read/write, 세트별·과목별 집계, 오답노트 계산 (공용)
-│   ├── home.js             # index.html 전용 스크립트
-│   ├── search.js            # search.html 전용 스크립트
-│   ├── study.js              # study.html 전용 스크립트 (쿼리스트링으로 세트/오답노트/랜덤 분기)
-│   └── list.js                # list.html 전용 스크립트
+│   ├── data.js                  # flashcards.json fetch/캐시 (공용)
+│   ├── progress.js              # localStorage 진행률 read/write, 세트별·과목별 집계, 오답노트 계산 (공용)
+│   ├── pwa.js                    # 서비스 워커 등록 (공용)
+│   ├── home.js                    # index.html 전용 스크립트
+│   ├── search.js                   # pages/search.html 전용 스크립트
+│   ├── study.js                     # pages/study.html 전용 스크립트 (쿼리스트링으로 세트/오답노트/랜덤 분기)
+│   └── list.js                       # pages/list.html 전용 스크립트
 ├── data/
 │   └── flashcards.json
 └── scripts/
     └── build_flashcards.py
 ```
+
+모든 페이지 간 링크와 CSS/JS/manifest 참조는 어느 위치(`/`든 `/pages/`든)에서 로드되어도 깨지지 않도록 루트 기준 절대경로(`/css/...`, `/js/...`, `/pages/...`, `/manifest.webmanifest`, `/sw.js`)로 통일했다.
 
 ## 추후 추가 기능 (백로그)
 
@@ -162,8 +173,10 @@ MPA라 라우터(`app.js`)가 필요 없다. HTML 파일마다 자기 화면 전
 - 두 PDF에서 플래시카드로 만들 용어/정의를 추출해 `data/data_description.md`에 4과목 10단원 체계로 정리 완료 (약 518개 용어).
 - `scripts/build_flashcards.py`로 `data/data_description.md`를 파싱해 `data/flashcards.json`(세트→섹션→카드 구조, 카드 518개 중 두문자 암기법 16개는 `hint` 필드로 분리)을 생성. `data_description.md` 수정 시 이 스크립트를 다시 실행해 JSON을 재생성하면 됨.
 - **MVP 프론트엔드 구현 완료** (위 "기능 및 페이지 설계"에서 확정한 MPA 구조 그대로):
-  - `index.html`(홈), `study.html`(플래시카드 플립 학습 — 세트/오답노트/전체 무작위 공용), `list.html`(리스트 훑어보기), `search.html`(전역 검색)
+  - `index.html`(홈, 루트) + `pages/study.html`(플래시카드 플립 학습 — 세트/오답노트/전체 무작위 공용) · `pages/list.html`(리스트 훑어보기) · `pages/search.html`(전역 검색)
   - 공용 로직: `js/data.js`(flashcards.json 로드), `js/progress.js`(localStorage 진행률 read/write·집계), `js/pwa.js`(서비스워커 등록)
-  - PWA: `manifest.webmanifest`, `sw.js`(앱 셸 + flashcards.json 캐싱), `icon.svg`
+  - PWA: `manifest.webmanifest`, `sw.js`(앱 셸 + flashcards.json 캐싱), `icons/icon.svg`
   - 로컬 서버(`python -m http.server`)로 직접 브라우저에서 홈/학습/목록/검색 동작 확인 완료.
-- 아직 안 한 것: **Cloudflare Pages 배포** (다음 단계).
+- 루트 디렉토리 정리: 화면 파일을 `pages/`, 아이콘을 `icons/`로 이동하고, 모든 페이지 간 링크·자산 참조를 루트 기준 절대경로로 통일 (위 "파일 구조" 참고).
+- 배포 준비 파일 추가: `robots.txt`(크롤러 전체 차단), `_redirects`(Cloudflare Pages 리다이렉트 규칙), `404.html`(커스텀 404 페이지).
+- 아직 안 한 것: **Cloudflare Pages 배포** (다음 단계), 위 변경사항 커밋.

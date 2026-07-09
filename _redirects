@@ -1,0 +1,2 @@
+# index.html을 직접 요청해도 루트 경로로 정리해서 URL을 하나로 유지한다.
+/index.html   /   301

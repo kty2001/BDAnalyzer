@@ -30,7 +30,7 @@ function renderResults(query) {
     matches
       .map(
         (card) => `
-        <a class="search-result" href="list.html?set=${encodeURIComponent(card.setId)}#${encodeURIComponent(card.id)}">
+        <a class="search-result" href="/pages/list.html?set=${encodeURIComponent(card.setId)}#${encodeURIComponent(card.id)}">
           <div class="front">${escapeHtml(card.front)}</div>
           <div class="back">${escapeHtml(card.back)}</div>
           <div class="path">${escapeHtml(card.subject)} &gt; ${escapeHtml(card.setTitle)} &gt; ${escapeHtml(card.section)}</div>
@@ -42,7 +42,7 @@ function renderResults(query) {
 formEl.addEventListener("submit", (e) => {
   e.preventDefault();
   const q = inputEl.value;
-  history.replaceState(null, "", `search.html?q=${encodeURIComponent(q)}`);
+  history.replaceState(null, "", `/pages/search.html?q=${encodeURIComponent(q)}`);
   renderResults(q);
 });
 

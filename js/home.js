@@ -62,8 +62,8 @@ function renderSets(data, progress) {
               <div class="set-title">${escapeHtml(set.title)}</div>
               <div class="set-meta">${stats.total}개 카드 · ${stats.known}개 학습 (${stats.percent}%)</div>
               <div class="set-actions">
-                <a class="btn btn-primary" href="study.html?set=${encodeURIComponent(set.id)}">학습</a>
-                <a class="btn" href="list.html?set=${encodeURIComponent(set.id)}">목록 보기</a>
+                <a class="btn btn-primary" href="/pages/study.html?set=${encodeURIComponent(set.id)}">학습</a>
+                <a class="btn" href="/pages/list.html?set=${encodeURIComponent(set.id)}">목록 보기</a>
               </div>
             </div>`;
         })

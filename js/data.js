@@ -1,4 +1,4 @@
-const DATA_URL = "data/flashcards.json";
+const DATA_URL = "/data/flashcards.json";
 
 let cachedData = null;
 let loadingPromise = null;
