@@ -146,14 +146,24 @@ MPA라 라우터(`app.js`)가 필요 없다. HTML 파일마다 자기 화면 전
     └── build_flashcards.py
 ```
 
+## 추후 추가 기능 (백로그)
+
+플래시카드 MVP 이후에 검토할 기능들. 아직 설계/일정 확정 전이며, 필요성이 확인되면 위 "기능 및 페이지 설계"로 승격시킨다.
+
+- **기출문제 풀이 페이지**: 플래시카드(용어 암기)와는 별개로, 기출/모의 문제를 풀어보는 페이지. 객관식 문제 + 정답/해설 확인, 과목별 필터링 등을 검토. 문제 데이터 출처와 형식(직접 입력 vs 기존 자료에서 추출)은 추후 결정.
+
 ## 현재 상태 (2026-07-09 기준)
 
-- 프로젝트 초기 단계, `git` 저장소는 아직 초기화되지 않음.
+- `git` 저장소 초기화 및 GitHub 원격 저장소(`origin: kty2001/BDAnalyzer`) 연결 완료, 최초 커밋 푸시됨.
 - Python 가상환경(`.venv`) 생성 완료.
 - `data/` 폴더에 시험 대비용 원본 자료 보관 (`.gitignore`로 PDF는 버전관리 제외):
   - `빅데이터분석기사_요약노트.pdf` (열람 비밀번호 필요, `.env`의 `BDA_NOTE_PASSWORD`에 보관 — `.env`는 gitignore 대상)
   - `빅데이터분석기사_필기_정리.pdf`
 - 두 PDF에서 플래시카드로 만들 용어/정의를 추출해 `data/data_description.md`에 4과목 10단원 체계로 정리 완료 (약 518개 용어).
-- `scripts/build_flashcards.py`로 `data/data_description.md`를 파싱해 `data/flashcards.json`(세트→섹션→카드 구조)을 생성. `data_description.md` 수정 시 이 스크립트를 다시 실행해 JSON을 재생성하면 됨.
-- 프론트엔드는 HTML/CSS/JS로 작성하기로 결정 (React는 필요 시에만 도입).
-- MVP 기능 범위, 화면 구성(홈/학습 화면), localStorage 진행률 스키마, 파일 구조를 설계 완료 (위 "기능 및 페이지 설계" 참고). 아직 실제 화면/앱 코드는 없음 — 다음 단계는 구현.
+- `scripts/build_flashcards.py`로 `data/data_description.md`를 파싱해 `data/flashcards.json`(세트→섹션→카드 구조, 카드 518개 중 두문자 암기법 16개는 `hint` 필드로 분리)을 생성. `data_description.md` 수정 시 이 스크립트를 다시 실행해 JSON을 재생성하면 됨.
+- **MVP 프론트엔드 구현 완료** (위 "기능 및 페이지 설계"에서 확정한 MPA 구조 그대로):
+  - `index.html`(홈), `study.html`(플래시카드 플립 학습 — 세트/오답노트/전체 무작위 공용), `list.html`(리스트 훑어보기), `search.html`(전역 검색)
+  - 공용 로직: `js/data.js`(flashcards.json 로드), `js/progress.js`(localStorage 진행률 read/write·집계), `js/pwa.js`(서비스워커 등록)
+  - PWA: `manifest.webmanifest`, `sw.js`(앱 셸 + flashcards.json 캐싱), `icon.svg`
+  - 로컬 서버(`python -m http.server`)로 직접 브라우저에서 홈/학습/목록/검색 동작 확인 완료.
+- 아직 안 한 것: **Cloudflare Pages 배포** (다음 단계).
