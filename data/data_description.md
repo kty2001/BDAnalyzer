@@ -741,3 +741,12 @@
 - **분석결과 활용 시나리오 개발**: 인사이트 발굴 및 확장, 의사결정 방법 선택, 차트·시각화 도구 선택
 - **분석모형 모니터링**: 성능이 지속되지 않으므로 모니터링 주기·측정 항목을 정해 개선 시점을 파악, 최신 데이터로 주기적 재학습
 - **분석모형 리모델링**: 새로운 데이터·변수·알고리즘을 반영 (기존 모형 분석 → 데이터 수집·전처리 → 모형 구축 → 최종 모형 선정 및 반영, 기존 모형과 비교)
+
+---
+
+## 참고: 실기 대비용 자료 (추후, 현재 플래시카드 범위 밖)
+
+지금 플래시카드는 필기(용어 암기) 대상이라 아래 자료는 반영하지 않았다. 나중에 실기(작업형 코딩) 대비 콘텐츠를 만들 때 참고할 오픈 자료 후보.
+
+- [GitHub: lovedlim/BigDataCertificationCourses](https://github.com/lovedlim/BigDataCertificationCourses) — 작업형1/2/3 예시 및 기출 코드, 필답형은 가답안 링크만 제공
+- [Kaggle: agileteam/bigdatacertificationkr](https://www.kaggle.com/datasets/agileteam/bigdatacertificationkr) — 작업형(코딩) 실습용 CSV 데이터셋
