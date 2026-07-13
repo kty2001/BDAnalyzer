@@ -134,8 +134,6 @@ MPA라 라우터(`app.js`)가 필요 없다. HTML 파일마다 자기 화면 전
 ├── _headers                    # Cloudflare Pages 응답 헤더 (manifest Content-Type, sw.js 캐시 정책)
 ├── manifest.webmanifest         # PWA 매니페스트 (루트 유지 - scope가 사이트 전체를 덮도록)
 ├── sw.js                          # 서비스 워커 (루트 필수 - 스코프가 origin 전체여야 하므로)
-├── functions/
-│   └── _middleware.js           # Cloudflare Pages Functions: 사이트 전체 HTTP Basic Auth
 ├── icons/
 │   └── icon.svg                 # PWA 아이콘
 ├── pages/
@@ -180,8 +178,8 @@ MPA라 라우터(`app.js`)가 필요 없다. HTML 파일마다 자기 화면 전
 - **결과**: 15자 이상 겹치는 카드가 212개 나왔으나, 대부분은 `MySQL, MariaDB, Oracle` 같은 **도구/제품명 나열**이거나 `SEMMA = Sample→Explore→Modify→Model→Assess`, PMBOK 10대 지식영역, 데이터 품질 10요소처럼 **공식 방법론·표준의 절차명/체크리스트를 그대로 나열한 것**이었다. 이런 것들은 저작권법상 보호 대상이 아닌 사실·외부 표준이라 겹쳐도 문제가 되지 않는다.
 - **1차 재작성(25개)**: 원문 문장 구조를 너무 가깝게 따라간 서술형 정의를 찾아 표현을 새로 썼다 (예: "여러 컴퓨터를 묶어 대용량 데이터를 처리하는 오픈소스 빅데이터 솔루션" → "여러 대의 컴퓨터를 연결해 대량의 데이터를 나눠 처리하는 오픈소스 빅데이터 도구"). 15자+ 겹침 212 → 188개, "20자 이상 & 한글 위주(서술형 문장)"로 좁힌 진짜 검토 대상은 90 → 53개로 감소.
 - 남은 53개 중 약 35~40개는 PMBOK 10대 지식영역·CRISP-DM 단계명처럼 공식 방법론/표준을 나열한 것이라 재작성 실익이 없다고 판단해 그대로 뒀고, 나머지 14개(짧은 서술형 정의, 예: 의사결정나무·베이즈 정리·개인정보·Dunn Index 등)는 **뜻과 정보량은 그대로 두고 절 순서·조사만 바꾸는 선에서 다시 다듬었다** (예: "군집 간 거리의 최솟값을 군집 내 거리의 최댓값으로 나눈 비율" → "군집 내 거리의 최댓값 대비 군집 간 거리의 최솟값 비율"). 이 2차 작업 후 15자+ 겹침은 188 → 176개, 20자+·한글 위주 겹침은 53 → 39개로 더 줄었다.
-- 남은 39개는 여전히 공식 방법론/체크리스트 나열이 대부분이라 추가 재작성 실익이 낮다고 판단했지만, 이 역시 정량적 수치이므로 우려되면 이어서 더 다듬을 수 있다.
-- 이와 별개로 접근 자체를 막는 방어선도 추가해뒀다: **`functions/_middleware.js`**로 Cloudflare Pages Functions 기반 HTTP Basic Auth를 사이트 전체에 걸었고(배포 후 `Settings > Environment variables`에서 `SITE_USER`/`SITE_PASSWORD`를 Secret으로 등록해야 실제로 잠김 — Cloudflare 계정 권한이 필요해 직접 대신 해줄 수 없는 부분), `README.md`/`data/data_description.md`/`scripts/`는 `_redirects`로, 검색 노출은 `robots.txt`로 별도 차단했다.
+- 남은 39개(재검증 시점 기준 원문 대조 스크립트로는 20자+ 겹침 72개, 이 중 실제로 서술형 정의인 것만 추리면 39개 수준)도 다시 훑어봤을 때 대부분 절차/구성요소 나열이거나, 알고리즘 동작 방식처럼 표현 여지가 애초에 좁은 사실 설명이라 재작성 실익이 낮다고 최종 판단했다.
+- 이 재검토를 근거로 접근 자체를 막던 방어선(`functions/_middleware.js` 기반 사이트 전체 HTTP Basic Auth)은 제거했다. `README.md`/`data/data_description.md`/`scripts/`는 계속 `_redirects`로, 검색 노출은 `robots.txt`로 차단한다.
 
 ## 현재 상태 (2026-07-09 기준)
 
@@ -199,5 +197,5 @@ MPA라 라우터(`app.js`)가 필요 없다. HTML 파일마다 자기 화면 전
   - 로컬 서버(`python -m http.server`)로 직접 브라우저에서 홈/학습/목록/검색 동작 확인 완료.
 - 루트 디렉토리 정리: 화면 파일을 `pages/`, 아이콘을 `icons/`로 이동하고, 모든 페이지 간 링크·자산 참조를 루트 기준 절대경로로 통일 (위 "파일 구조" 참고).
 - 배포 준비 파일 추가: `robots.txt`(크롤러 전체 차단), `_redirects`(URL 정규화 + README/원자료/스크립트 직접 접근 차단), `_headers`(manifest Content-Type, sw.js 캐시 정책), `404.html`(커스텀 404 페이지).
-- 배포 전 재점검으로 기능·법적·내용 리스크를 재확인: `js/list.js`의 앵커 스크롤 버그(숫자로 시작하는 카드 id에 `querySelector` 사용 시 크래시) 수정, 저장소 메타 파일 직접 노출 문제 발견 후 `_redirects` 규칙으로 차단, 통계/모델링 3개 단원 수식 재검증 완료, `functions/_middleware.js`로 사이트 전체 Basic Auth 추가 (위 "주의사항" 참고). `_redirects`/`_headers`/`functions`는 Cloudflare Pages에서만 동작하므로 로컬 서버로는 검증 불가 — 실제 배포 후 확인 필요.
-- 아직 안 한 것: **Cloudflare Pages 배포**, 배포 후 `SITE_USER`/`SITE_PASSWORD` 환경변수 설정(Cloudflare 대시보드에서 직접 해야 함), 위 변경사항 커밋.
+- 배포 전 재점검으로 기능·법적·내용 리스크를 재확인: `js/list.js`의 앵커 스크롤 버그(숫자로 시작하는 카드 id에 `querySelector` 사용 시 크래시) 수정, 저장소 메타 파일 직접 노출 문제 발견 후 `_redirects` 규칙으로 차단, 통계/모델링 3개 단원 수식 재검증 완료 (위 "주의사항" 참고). `_redirects`/`_headers`는 Cloudflare Pages에서만 동작하므로 로컬 서버로는 검증 불가 — 실제 배포 후 확인 필요.
+- **Cloudflare Pages 배포 완료.** 배포 초기에는 저작권 잔여 리스크에 대비해 `functions/_middleware.js`로 사이트 전체 HTTP Basic Auth를 걸었으나, 저작권 대조 결과(위 "주의사항" 참고)를 재검토한 뒤 위험이 낮다고 판단해 이후 제거했다.
