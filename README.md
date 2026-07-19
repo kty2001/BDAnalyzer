@@ -153,6 +153,7 @@ MPA라 라우터(`app.js`)가 필요 없다. HTML 파일마다 자기 화면 전
 │   ├── quizdata.js               # quiz.json fetch/캐시, 과목·단원 단위 조회 (공용)
 │   ├── quizprogress.js            # bda-quiz read/write, 정답률 집계, 틀린 문항 추출 (공용)
 │   ├── pwa.js                      # 서비스 워커 등록 (공용)
+│   ├── menu.js                      # 오른쪽 위 고정 메뉴 생성 (공용, 전 페이지)
 │   ├── home.js                      # index.html 전용 스크립트
 │   ├── search.js                     # pages/search.html 전용 스크립트
 │   ├── study.js                       # pages/study.html 전용 스크립트 (쿼리스트링으로 세트/오답노트/랜덤 분기)
@@ -235,6 +236,15 @@ data/quiz_description.md  →  scripts/build_quiz.py  →  data/quiz.json
 - **홈 진입점**: `index.html`에 "필기 예상문제" 카드를 추가해 풀이 진척도(푼 문항 수·정답률)와 `문제 풀기` / `틀린 문제만 (N)` 버튼을 노출한다. 예상문제 데이터는 플래시카드와 별도로 로드해서, `quiz.json` 로드가 실패해도 홈의 나머지 화면은 그대로 동작한다.
 - **파일**: `pages/quiz.html`, `js/quiz.js`(화면 전용), `js/quizdata.js`(quiz.json 로드/캐시), `js/quizprogress.js`(`bda-quiz` 읽기·쓰기·집계). `sw.js`는 새 파일과 `quiz.json`을 앱 셸에 추가하고 캐시 버전을 `v3`로 올렸다. 원자료인 `data/quiz_description.md`는 정답이 그대로 담겨 있어 `.assetsignore`로 직접 접근을 차단했다.
 - **검증**: Playwright(Chromium)로 홈 진입점 → 단원 필터 → 정답/오답 채점 → localStorage 기록 → 키보드 조작 → 결과 요약 → 틀린 문제 재풀이 → 필터 이동 → 잘못된 링크 처리까지 실제 브라우저에서 확인했고, 라이트/다크 모드 렌더링과 기존 화면(학습·목록·검색) 회귀도 함께 점검했다. JS 오류 없음.
+
+### 전역 고정 메뉴 (2026-07-19 구현)
+
+화면이 늘어나면서(플래시카드·예상문제·검색·문의) 홈의 카드·버튼만으로는 서로 오가기 불편해져, `anime-semantle`과 같은 **오른쪽 위 고정 `☰` 버튼 + 드롭다운** 방식을 넣었다.
+
+- **공용 모듈** `js/menu.js`: import하면 스스로 버튼과 패널을 만들어 `body`에 붙인다. 페이지마다 같은 마크업을 복사하지 않도록 한 것이며, 각 HTML에는 `<script type="module" src="/js/menu.js">` 한 줄만 추가했다(6개 페이지 전부).
+- **항목**: 홈 / 필기 예상문제 / 전체 오답노트 / 전체 무작위 학습 / 용어 검색 / 문의.
+- 현재 보고 있는 화면은 강조 표시하고 `aria-current="page"`를 준다. 버튼 클릭·바깥 클릭·`Esc`로 열고 닫히며 `aria-expanded`도 갱신한다.
+- 서브 페이지의 `홈으로` 링크와 겹치지 않도록 `.topbar`에 오른쪽 여백을 뒀다(390px 폭에서 겹침 없음을 확인).
 
 ### 문의 페이지 (2026-07-19 구현)
 

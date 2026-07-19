@@ -60,6 +60,69 @@ a:hover {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 16px;
+  /* 오른쪽 위 고정 메뉴 버튼과 겹치지 않도록 자리를 비워 둔다. */
+  padding-right: 48px;
+}
+
+/* 고정 메뉴 */
+.site-menu {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 90;
+}
+
+.site-menu-btn {
+  width: 40px;
+  height: 40px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.site-menu-btn:hover {
+  border-color: var(--accent);
+}
+
+.site-menu-panel {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  min-width: 180px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.site-menu-panel[hidden] {
+  display: none;
+}
+
+.site-menu-panel a {
+  color: var(--text);
+  font-size: 0.9rem;
+  padding: 9px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.site-menu-panel a:hover {
+  background: var(--bg);
+  text-decoration: none;
+}
+
+.site-menu-panel a.current {
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .topbar h1 {
