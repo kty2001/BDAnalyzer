@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>문의 - BDAnalyzer 플래시카드</title>
+<meta name="theme-color" content="#3457d5" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <h1>문의</h1>
+    <a class="back-link" href="/index.html">홈으로</a>
+  </div>
+
+  <p class="contact-intro">
+    문제 오류, 오타, 버그 등 무엇이든 알려주세요. 아래에서 유형을 고르고 내용을 적으면
+    메일 제목과 본문이 자동으로 채워집니다.
+  </p>
+
+  <form id="contact-form" class="contact-form">
+    <fieldset class="contact-types">
+      <legend>어떤 문의인가요?</legend>
+      <label class="contact-type">
+        <input type="radio" name="type" value="question" checked />
+        <span>
+          <strong>문제 오류 제보</strong>
+          <em>정답이나 해설이 틀렸어요</em>
+        </span>
+      </label>
+      <label class="contact-type">
+        <input type="radio" name="type" value="typo" />
+        <span>
+          <strong>오타·표현 오류</strong>
+          <em>문장이 어색하거나 오타가 있어요</em>
+        </span>
+      </label>
+      <label class="contact-type">
+        <input type="radio" name="type" value="card" />
+        <span>
+          <strong>플래시카드 내용 오류</strong>
+          <em>용어 뜻이나 설명이 잘못됐어요</em>
+        </span>
+      </label>
+      <label class="contact-type">
+        <input type="radio" name="type" value="bug" />
+        <span>
+          <strong>버그 신고</strong>
+          <em>화면이 깨지거나 동작하지 않아요</em>
+        </span>
+      </label>
+      <label class="contact-type">
+        <input type="radio" name="type" value="suggest" />
+        <span>
+          <strong>기능 제안·기타</strong>
+          <em>이런 기능이 있으면 좋겠어요</em>
+        </span>
+      </label>
+    </fieldset>
+
+    <div class="contact-field" id="question-field">
+      <label for="question-id">문항 번호 <span class="optional">(알고 있으면 적어주세요)</span></label>
+      <input type="text" id="question-id" placeholder="예: q2-3-5" autocomplete="off" />
+      <div class="question-preview" id="question-preview"></div>
+    </div>
+
+    <div class="contact-field">
+      <label for="message">내용</label>
+      <textarea id="message" rows="6" placeholder="어떤 점이 잘못됐는지 적어주세요. 예: 정답이 C로 되어 있는데 B가 맞는 것 같습니다."></textarea>
+    </div>
+
+    <div class="contact-actions">
+      <button type="submit" class="btn btn-primary" id="btn-send">메일 앱으로 보내기</button>
+      <button type="button" class="btn" id="btn-copy">메일 주소 복사</button>
+    </div>
+    <p class="contact-note" id="contact-note" aria-live="polite"></p>
+  </form>
+
+  <section class="contact-fallback">
+    <h2>메일 앱이 열리지 않는다면</h2>
+    <p>아래 주소로 직접 보내주세요.</p>
+    <a class="email-box" id="email-link" href="mailto:hograywm@gmail.com">hograywm@gmail.com</a>
+    <details class="mail-preview">
+      <summary>보내질 내용 미리 보기</summary>
+      <div class="preview-line"><span>제목</span><code id="preview-subject"></code></div>
+      <div class="preview-line"><span>본문</span><pre id="preview-body"></pre></div>
+    </details>
+  </section>
+</div>
+
+<script type="module" src="/js/contact.js"></script>
+</body>
+</html>
