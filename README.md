@@ -1,5 +1,7 @@
 # BDAnalyzer
 
+사이트 링크: https://bdanalyzer.tyoujungzz.workers.dev/
+
 빅데이터분석기사 필기 시험 대비 학습 사이트. 백엔드·DB·로그인 없는 정적 사이트로, **Cloudflare Pages에 배포 완료** 상태다.
 
 - **용어 암기 플래시카드** — 4과목 10단원 → 세트 10개 / 섹션 55개 / 카드 518개 (`data/flashcards.json`)
