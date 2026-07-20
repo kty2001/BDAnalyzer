@@ -1,5 +1,7 @@
 import { loadData, getSubjectNo, escapeHtml } from "./data.js";
 import { loadProgress, getOverallStats, getSubjectStats, getSetStats, getWrongCards } from "./progress.js";
+import { loadQuizData, getAllQuestionsFlat } from "./quizdata.js";
+import { loadQuizProgress, getQuizOverallStats, getWrongQuestions } from "./quizprogress.js";
 import { registerServiceWorker } from "./pwa.js";
 
 registerServiceWorker();
@@ -77,6 +79,20 @@ function renderSets(data, progress) {
     .join("");
 }
 
+function renderQuizEntry(quizData) {
+  const quizProgress = loadQuizProgress();
+  const stats = getQuizOverallStats(quizProgress, quizData);
+  const wrongCount = getWrongQuestions(quizProgress, getAllQuestionsFlat(quizData)).length;
+
+  document.getElementById("quiz-entry-meta").textContent =
+    stats.solved === 0
+      ? `${stats.total}문항 · 아직 풀지 않았어요`
+      : `${stats.total}문항 중 ${stats.solved}문항 풀이 (정답률 ${stats.accuracy}%)`;
+
+  const wrongLink = document.getElementById("quiz-wrong-link");
+  wrongLink.textContent = wrongCount > 0 ? `틀린 문제만 (${wrongCount})` : "틀린 문제만 (없음)";
+}
+
 loadData()
   .then((data) => {
     const progress = loadProgress();
@@ -87,4 +103,11 @@ loadData()
   .catch((err) => {
     document.getElementById("sets-container").innerHTML =
       `<p class="empty-state">데이터를 불러오지 못했습니다.<br>${err.message}</p>`;
+  });
+
+// 예상문제는 플래시카드와 별도 데이터라, 실패해도 홈의 나머지 화면은 그대로 보이도록 분리해서 로드한다.
+loadQuizData()
+  .then(renderQuizEntry)
+  .catch(() => {
+    document.getElementById("quiz-entry-meta").textContent = "문제 데이터를 불러오지 못했습니다.";
   });

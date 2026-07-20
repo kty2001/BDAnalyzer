@@ -1,6 +1,6 @@
 // data_description.md 수정 후 flashcards.json을 재생성했거나 이 파일 목록이 바뀌면
 // 이 버전 문자열을 올려서 캐시된 구버전이 계속 보이는 일이 없도록 한다.
-const CACHE_NAME = "bda-cache-v2";
+const CACHE_NAME = "bda-cache-v5";
 
 const APP_SHELL = [
   "/",
@@ -8,17 +8,25 @@ const APP_SHELL = [
   "/pages/search.html",
   "/pages/study.html",
   "/pages/list.html",
+  "/pages/quiz.html",
+  "/pages/contact.html",
   "/manifest.webmanifest",
   "/icons/icon.svg",
   "/css/style.css",
   "/js/data.js",
   "/js/progress.js",
   "/js/pwa.js",
+  "/js/menu.js",
   "/js/home.js",
   "/js/search.js",
   "/js/study.js",
   "/js/list.js",
+  "/js/quiz.js",
+  "/js/quizdata.js",
+  "/js/quizprogress.js",
+  "/js/contact.js",
   "/data/flashcards.json",
+  "/data/quiz.json",
 ];
 
 self.addEventListener("install", (event) => {

@@ -60,6 +60,69 @@ a:hover {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 16px;
+  /* 오른쪽 위 고정 메뉴 버튼과 겹치지 않도록 자리를 비워 둔다. */
+  padding-right: 48px;
+}
+
+/* 고정 메뉴 */
+.site-menu {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 90;
+}
+
+.site-menu-btn {
+  width: 40px;
+  height: 40px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.site-menu-btn:hover {
+  border-color: var(--accent);
+}
+
+.site-menu-panel {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  min-width: 180px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.site-menu-panel[hidden] {
+  display: none;
+}
+
+.site-menu-panel a {
+  color: var(--text);
+  font-size: 0.9rem;
+  padding: 9px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.site-menu-panel a:hover {
+  background: var(--bg);
+  text-decoration: none;
+}
+
+.site-menu-panel a.current {
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .topbar h1 {
@@ -135,6 +198,36 @@ a:hover {
 .quick-actions a,
 .quick-actions button {
   flex: 1 1 auto;
+}
+
+/* home: quiz entry */
+.quiz-entry {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+
+.quiz-entry .quiz-entry-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.quiz-entry .quiz-entry-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.quiz-entry .quiz-entry-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.quiz-entry .quiz-entry-actions .btn {
+  flex: 1;
 }
 
 /* buttons */
@@ -337,6 +430,380 @@ a:hover {
   gap: 8px;
   justify-content: center;
   margin-top: 12px;
+}
+
+.summary-box .summary-meta {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* quiz screen */
+.quiz-filter {
+  margin-bottom: 10px;
+}
+
+.quiz-filter select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 16px;
+  margin-bottom: 12px;
+}
+
+.quiz-card .quiz-section {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.quiz-card .quiz-question {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.55;
+  margin-bottom: 16px;
+  white-space: pre-wrap;
+}
+
+.quiz-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.quiz-choice:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.quiz-choice:disabled {
+  cursor: default;
+  opacity: 1; /* 채점 후에도 정답/오답 색이 흐려지지 않도록 */
+}
+
+.quiz-choice .choice-label {
+  flex: 0 0 auto;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.quiz-choice.correct {
+  border-color: var(--known);
+  background: color-mix(in srgb, var(--known) 12%, var(--surface));
+}
+
+.quiz-choice.correct .choice-label {
+  color: var(--known);
+}
+
+.quiz-choice.wrong {
+  border-color: var(--unknown);
+  background: color-mix(in srgb, var(--unknown) 12%, var(--surface));
+}
+
+.quiz-choice.wrong .choice-label {
+  color: var(--unknown);
+}
+
+.quiz-explanation {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.quiz-explanation.is-correct {
+  border-left-color: var(--known);
+}
+
+.quiz-explanation.is-wrong {
+  border-left-color: var(--unknown);
+}
+
+.quiz-explanation .verdict {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.quiz-explanation.is-correct .verdict {
+  color: var(--known);
+}
+
+.quiz-explanation.is-wrong .verdict {
+  color: var(--unknown);
+}
+
+.quiz-explanation .explanation-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* 퀴즈 화면의 하단 버튼만 가로로 꽉 채운다 (플래시카드의 이전/다음은 기존 폭 유지). */
+.quiz-nav .btn {
+  flex: 1;
+}
+
+.report-link {
+  text-align: center;
+  margin-top: 4px;
+}
+
+.report-link a {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* contact screen */
+.contact-intro {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0 0 16px;
+}
+
+.contact-types {
+  border: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.contact-types legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.contact-type {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.contact-type:hover {
+  border-color: var(--accent);
+}
+
+.contact-type:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.contact-type input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+
+.contact-type strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.contact-type em {
+  display: block;
+  font-style: normal;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.contact-field {
+  margin-bottom: 16px;
+}
+
+.contact-field[hidden] {
+  display: none;
+}
+
+.contact-field label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.contact-field .optional {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.contact-field input[type="text"],
+.contact-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-family: inherit;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.question-preview {
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+.question-preview .not-found {
+  color: var(--text-muted);
+}
+
+.question-preview .found {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.question-preview .q-unit {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.question-preview .q-answer {
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-size: 0.82rem;
+}
+
+.contact-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.contact-actions .btn {
+  flex: 1;
+}
+
+.contact-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  min-height: 1.2em;
+  margin: 10px 0 0;
+}
+
+.contact-fallback {
+  margin-top: 28px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+.contact-fallback h2 {
+  font-size: 0.95rem;
+  margin: 0 0 6px;
+}
+
+.contact-fallback p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+}
+
+.email-box {
+  display: inline-block;
+  padding: 10px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.mail-preview {
+  margin-top: 16px;
+  font-size: 0.85rem;
+}
+
+.mail-preview summary {
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.mail-preview .preview-line {
+  margin-top: 10px;
+}
+
+.mail-preview .preview-line > span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.mail-preview code,
+.mail-preview pre {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+
+/* footer links */
+.site-footer {
+  margin-top: 32px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.site-footer a {
+  color: var(--text-muted);
+  margin: 0 8px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* list view */
