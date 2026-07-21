@@ -1,6 +1,6 @@
 // data_description.md 수정 후 flashcards.json을 재생성했거나 이 파일 목록이 바뀌면
 // 이 버전 문자열을 올려서 캐시된 구버전이 계속 보이는 일이 없도록 한다.
-const CACHE_NAME = "bda-cache-v6";
+const CACHE_NAME = "bda-cache-v7";
 
 const APP_SHELL = [
   "/",
@@ -28,9 +28,44 @@ const APP_SHELL = [
   "/data/quiz.json",
 ];
 
+// 호스트(Cloudflare)는 `/pages/x.html`을 `/pages/x`로 307 리다이렉트한다(확장자 제거).
+// 리다이렉트를 거친 응답(redirected=true)은 ① Cache API에 저장할 수 없고(cache.put이 거부)
+// ② 네비게이션 요청에 그대로 반환하면 브라우저가 막아 ERR_FAILED가 난다.
+// 그래서 본문·상태만 옮겨 리다이렉트 플래그 없는 새 Response로 복제한다.
+async function cleanResponse(res) {
+  if (!res.redirected) return res;
+  const body = await res.blob();
+  // blob()은 이미 디코딩된 본문이므로 content-encoding/length를 그대로 복사하면
+  // 브라우저가 또 디코딩을 시도해 본문이 깨진다. 두 헤더는 제거한다.
+  const headers = new Headers(res.headers);
+  headers.delete("content-encoding");
+  headers.delete("content-length");
+  return new Response(body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers,
+  });
+}
+
+// URL 문자열로 새로 요청해 리다이렉트를 직접 따라간다.
+// (event.request는 네비게이션일 때 redirect가 "manual"이라 fetch(req)가 리다이렉트를
+//  못 따라가고 opaqueredirect(status 0)를 돌려줘, 그대로 반환하면 ERR_FAILED가 난다.)
+function fetchFollow(url) {
+  return fetch(url, { redirect: "follow" }).then(cleanResponse);
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) =>
+      // 한 URL이 실패해도 전체 설치가 깨지지 않도록 개별적으로 캐싱한다.
+      Promise.all(
+        APP_SHELL.map((url) =>
+          fetchFollow(url)
+            .then((res) => (res.ok ? cache.put(url, res) : null))
+            .catch(() => null)
+        )
+      )
+    ).then(() => self.skipWaiting())
   );
 });
 
@@ -49,23 +84,17 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith(
     caches.match(req).then((cached) => {
-      const network = fetch(req)
+      if (cached) return cached;
+      return fetchFollow(req.url)
         .then((res) => {
-          // 리다이렉트된 응답은 네비게이션에 그대로 반환하면 브라우저가 오류를 내므로
-          // (예: /index.html → / 301) 본문만 옮겨 리다이렉트 플래그 없는 새 응답으로 만든다.
-          if (res.redirected) {
-            return res.blob().then(
-              (body) => new Response(body, { status: res.status, statusText: res.statusText, headers: res.headers })
-            );
-          }
           if (res.ok) {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           }
           return res;
         })
-        .catch(() => cached);
-      return cached || network;
+        // 오프라인 등으로 네트워크가 실패하면, 네비게이션은 홈 셸로 폴백한다.
+        .catch(() => (req.mode === "navigate" ? caches.match("/") : Response.error()));
     })
   );
 });

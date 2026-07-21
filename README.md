@@ -134,7 +134,7 @@ data/quiz_description.md  →  scripts/build_quiz.py        →  data/quiz.json 
 
 홈(`index.html`)만 루트에 두고 나머지 화면은 `pages/`에 모았다. 어느 위치(`/`든 `/pages/`든)에서 로드되어도 경로가 깨지지 않도록 **CSS/JS/manifest·페이지 간 링크는 전부 루트 기준 절대경로**(`/css/...`, `/js/...`, `/pages/...`, `/manifest.webmanifest`, `/sw.js`)로 통일했다.
 
-> **홈 링크는 `/index.html`이 아니라 정규 루트 `/`를 쓴다.** `_redirects`가 `/index.html`을 `/`로 301 리다이렉트하는데, PWA 서비스 워커가 이 **리다이렉트된 응답을 네비게이션 요청에 반환하면 브라우저가 오류 페이지를 띄운다**(navigation에 redirected response 사용 금지). 그래서 모든 "홈으로"/메뉴 홈 링크는 처음부터 `/`를 가리켜 리다이렉트 자체를 피하고, `sw.js`는 앱 셸에서 `/index.html`을 빼고 만약을 위해 fetch 핸들러에서 리다이렉트 응답을 리다이렉트 플래그 없는 새 `Response`로 재구성한다.
+> **`.html` 리다이렉트 × 서비스 워커 = ERR_FAILED 주의.** 호스트(Cloudflare Workers 정적 자산)는 `/pages/quiz.html` 같은 요청을 확장자를 뗀 `/pages/quiz`로 **307 리다이렉트**하고, `_redirects`도 `/index.html`을 `/`로 301 리다이렉트한다. 그런데 PWA 서비스 워커가 이 **리다이렉트를 거친 응답을 네비게이션 요청에 그대로 반환하면 브라우저가 막아 `ERR_FAILED`(사이트에 연결할 수 없음)** 가 뜬다 — 모든 `.html` 페이지가 영향을 받는다. `sw.js`는 이를 두 겹으로 방어한다: (1) 홈 링크는 처음부터 정규 루트 `/`를 써 불필요한 리다이렉트를 피하고, (2) **모든 fetch를 URL 문자열로 다시 요청해 리다이렉트를 직접 따라간 뒤(`redirect: "follow"`), 결과를 리다이렉트 플래그 없는 새 `Response`로 복제**해 캐시·반환한다. 네비게이션 요청은 `event.request.redirect`가 `"manual"`이라 `fetch(req)`가 리다이렉트를 못 따라가고 `opaqueredirect`(status 0)를 돌려주므로, 반드시 `req.url`로 새로 요청해야 한다.
 
 ```
 /index.html                          → 홈: 진행률 요약 + 세트 목록 + 예상문제/검색/오답노트/전체학습 진입점
@@ -284,7 +284,7 @@ MPA라 라우터(`app.js`)가 필요 없다. HTML마다 자기 화면 전용 스
 
 > **호스팅 설정 주의**: 저장소 메타 파일(README, 원자료 md, 빌드 스크립트) 차단은 `_redirects`가 아니라 **`.assetsignore`**로 처리한다. Cloudflare Pages의 `_redirects`는 404 상태 코드를 지원하지 않고 301/302/303/307/308만 허용하기 때문이다. `_redirects`/`_headers`/`.assetsignore`는 Cloudflare Pages에서만 동작하므로 로컬 서버(`python -m http.server`)로는 검증할 수 없다.
 >
-> **캐시 주의**: 앱 셸 파일 목록이나 JSON이 바뀌면 `sw.js`의 `CACHE_NAME` 버전을 올려야 구버전이 계속 보이지 않는다 (현재 `bda-cache-v6`).
+> **캐시 주의**: 앱 셸 파일 목록이나 JSON이 바뀌면 `sw.js`의 `CACHE_NAME` 버전을 올려야 구버전이 계속 보이지 않는다 (현재 `bda-cache-v7`).
 
 ---
 
@@ -353,6 +353,6 @@ MPA라 라우터(`app.js`)가 필요 없다. HTML마다 자기 화면 전용 스
 
 ### 실사용 버그 수정 (2026-07-21)
 
-- **학습 후 "홈으로" 이동 시 오류 페이지** — 모든 홈 링크가 `/index.html`을 가리켜 `_redirects`의 301(`→ /`)이 걸렸고, PWA 서비스 워커가 리다이렉트된 응답을 네비게이션에 반환해 브라우저가 오류를 냈다. 홈 링크(각 페이지 `홈으로`·`js/menu.js`·`js/study.js`·`js/quiz.js`·`js/list.js`·`404.html`)를 전부 `/`로 통일하고, `sw.js`에서 앱 셸의 `/index.html` 제거 + 리다이렉트 응답 재구성 가드 추가 + `CACHE_NAME` `v5→v6`.
+- **페이지 이동 시 `ERR_FAILED`(사이트에 연결할 수 없음)** — 호스트가 `/pages/quiz.html`을 `/pages/quiz`로 **307 리다이렉트**하는데, 서비스 워커가 리다이렉트된 응답(네비게이션은 `redirect: "manual"`이라 `fetch(req)`가 `opaqueredirect`(status 0)를 반환)을 그대로 돌려줘 브라우저가 막았다. **모든 `.html` 페이지**가 영향을 받았다. `sw.js`를 재작성: 홈 링크는 정규 루트 `/`로 통일(각 페이지 `홈으로`·`menu.js`·`study.js`·`quiz.js`·`list.js`·`404.html`), 앱 셸에서 `/index.html` 제거, **모든 fetch를 `req.url`로 다시 요청해 리다이렉트를 따라가고 리다이렉트 플래그 없는 새 `Response`로 복제**(캐시·네비게이션 양쪽 안전), 프리캐시도 개별 `try/catch`로 견고화, `CACHE_NAME` `v5→v7`.
 - **모바일에서 카드 `용어` 라벨이 용어 텍스트와 겹침** — 좌측 상단 절대배치였던 `.card-side-label`을 정상 흐름의 상단으로 옮기고 `.flashcard-inner`를 세로 flex로 바꿔 라벨/본문을 겹치지 않게 쌓았다. 이후 뒤집을 때 라벨 y가 흔들리는 문제(앞/뒷면 글자 크기 차이로 세로 중앙 정렬 위치가 달라짐)를 없애기 위해 `.flashcard`를 `align-items: stretch`로 바꿔 **라벨은 카드 상단 고정, 본문만 남는 공간에서 중앙 정렬**하도록 하고(상단 패딩 축소로 라벨을 조금 더 위로), 카드 본문 글자를 추가로 10% 키웠다(앞면 `1.25→1.375rem`, 뒷면 `1.05→1.155rem`).
 - **전체 글자 크기 15% 확대** — 모든 `font-size`가 `rem` 기준이라 `html { font-size: 115%; }` 한 줄로 비율을 유지한 채 일괄 확대.
