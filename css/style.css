@@ -31,6 +31,11 @@
   box-sizing: border-box;
 }
 
+/* 전체 글자 크기 15% 확대: 모든 폰트가 rem 기준이라 루트 크기만 올리면 비율 그대로 커진다. */
+html {
+  font-size: 115%;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
@@ -347,16 +352,17 @@ a:hover {
 }
 
 .flashcard .card-side-label {
-  position: absolute;
-  top: 14px;
-  left: 16px;
   font-size: 0.72rem;
   color: var(--text-muted);
+  margin-bottom: 12px;
 }
 
 .flashcard-inner {
   position: relative;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .flashcard .card-text {
