@@ -200,33 +200,21 @@ a:hover {
   flex: 1 1 auto;
 }
 
-/* home: quiz entry */
-.quiz-entry {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 14px 16px;
-  margin-bottom: 20px;
-}
-
-.quiz-entry .quiz-entry-title {
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-.quiz-entry .quiz-entry-meta {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  margin-bottom: 10px;
-}
-
-.quiz-entry .quiz-entry-actions {
+/* 홈 상단 전역 진입점: 플래시카드/예상문제 두 줄로 나눠 어느 쪽 버튼인지 구분한다. */
+.quick-actions .qa-row {
   display: flex;
+  align-items: center;
   gap: 8px;
+  flex: 1 1 100%;
 }
 
-.quiz-entry .quiz-entry-actions .btn {
+.quick-actions .qa-label {
+  flex: 0 0 68px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.quick-actions .qa-row .btn {
   flex: 1;
 }
 
@@ -302,22 +290,61 @@ a:hover {
 
 .set-card .set-title {
   font-weight: 600;
-  margin-bottom: 4px;
-}
-
-.set-card .set-meta {
-  font-size: 0.82rem;
-  color: var(--text-muted);
   margin-bottom: 10px;
 }
 
-.set-card .set-actions {
+/* 세트 카드 = 플래시카드 트랙 + 예상문제 트랙. 같은 단원의 두 학습 수단을 한 카드에 묶는다. */
+.set-track + .set-track {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.set-track .track-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.set-track .track-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.set-track .track-meta {
+  text-align: right;
+}
+
+.set-track .progress-bar {
+  height: 6px;
+  margin-bottom: 10px;
+}
+
+/* 예상문제 진행 막대는 색을 달리해 플래시카드 진행률과 헷갈리지 않게 한다. */
+.set-track .progress-bar.quiz-bar > span {
+  background: var(--known);
+}
+
+.set-track .track-actions {
   display: flex;
   gap: 8px;
 }
 
-.set-card .set-actions a {
+.set-track .track-actions .btn {
   flex: 1;
+}
+
+/* 홈 요약 카드 맨 아래의 예상문제 한 줄 */
+.progress-summary .summary-quiz {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
 /* study screen */
