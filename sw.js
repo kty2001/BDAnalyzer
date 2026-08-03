@@ -1,6 +1,6 @@
 // data_description.md 수정 후 flashcards.json을 재생성했거나 이 파일 목록이 바뀌면
 // 이 버전 문자열을 올려서 캐시된 구버전이 계속 보이는 일이 없도록 한다.
-const CACHE_NAME = "bda-cache-v8";
+const CACHE_NAME = "bda-cache-v11";
 
 const APP_SHELL = [
   "/",
@@ -8,6 +8,7 @@ const APP_SHELL = [
   "/pages/study.html",
   "/pages/list.html",
   "/pages/quiz.html",
+  "/pages/note.html",
   "/pages/contact.html",
   "/manifest.webmanifest",
   "/icons/icon.svg",
@@ -23,9 +24,12 @@ const APP_SHELL = [
   "/js/quiz.js",
   "/js/quizdata.js",
   "/js/quizprogress.js",
+  "/js/note.js",
+  "/js/notedata.js",
   "/js/contact.js",
   "/data/flashcards.json",
   "/data/quiz.json",
+  "/data/notes.json",
 ];
 
 // 호스트(Cloudflare)는 `/pages/x.html`을 `/pages/x`로 307 리다이렉트한다(확장자 제거).

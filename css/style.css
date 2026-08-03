@@ -914,3 +914,288 @@ a:hover {
 .empty-state .btn {
   margin-top: 16px;
 }
+
+/* ── 정리 노트 ────────────────────────────────────────────── */
+
+/* 홈의 노트 트랙: 읽기 전용이라 진행률 막대가 없어, 머리글 아래 여백을 직접 준다. */
+.set-track.note-track .track-head {
+  margin-bottom: 10px;
+}
+
+/* 한 카드에 채운 버튼이 셋이면 시선이 분산돼, 노트는 테두리만 강조한다. */
+.btn-note {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.note-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* 목차: 섹션 제목은 아코디언 머리글에도 다 보이므로 기본은 접어 두고, 필요할 때만 펼친다. */
+.note-toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.note-toc > summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.note-toc .toc-count {
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.note-toc .toc-list {
+  list-style: none;
+  margin: 10px 0 2px;
+  padding: 0;
+}
+
+.note-toc .toc-list a {
+  display: block;
+  padding: 7px 4px;
+  font-size: 0.9rem;
+  color: var(--text);
+  border-radius: 6px;
+}
+
+.note-toc .toc-list a:hover {
+  background: var(--bg);
+  text-decoration: none;
+}
+
+.note-toc .toc-no {
+  display: inline-block;
+  width: 2.2em;
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 전체 펼치기 버튼 줄 */
+.note-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+
+.btn-small {
+  padding: 5px 12px;
+  font-size: 0.8rem;
+}
+
+/* 섹션 아코디언: 접힌 상태에서 단원 전체 구조가 목록처럼 보이도록 줄마다 구분선을 둔다. */
+.note-section {
+  border-top: 1px solid var(--border);
+  /* 목차나 링크로 뛰었을 때 제목이 화면 맨 위에 딱 붙지 않도록. */
+  scroll-margin-top: 12px;
+}
+
+.note-sections .note-section:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.note-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 15px 26px 15px 2px;
+  cursor: pointer;
+  position: relative;
+  list-style: none;
+}
+
+/* 기본 삼각형 마커를 지우고 오른쪽 끝에 직접 그린 화살표를 쓴다. */
+.note-section-head::-webkit-details-marker {
+  display: none;
+}
+
+.note-section-head::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 21px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--text-muted);
+  border-bottom: 2px solid var(--text-muted);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.note-section[open] > .note-section-head::after {
+  transform: rotate(-135deg);
+}
+
+.note-section-head:hover .sec-title {
+  color: var(--accent);
+}
+
+.note-section-head .sec-no {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.note-section-head .sec-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* 본문은 머리글보다 안쪽으로 들여, 어느 섹션에 속한 내용인지 눈에 들어오게 한다. */
+.note-section-body {
+  padding: 2px 2px 26px 30px;
+  /* 한글 산문은 1.5로는 빽빽해 읽기 힘들다. */
+  line-height: 1.8;
+}
+
+.note-p {
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+}
+
+.note-list {
+  margin: 0 0 18px;
+  padding-left: 20px;
+  font-size: 0.95rem;
+}
+
+.note-list li {
+  margin-bottom: 9px;
+}
+
+.note-list .note-sublist {
+  margin: 9px 0 0;
+  padding-left: 18px;
+  list-style: circle;
+  color: var(--text-muted);
+}
+
+/* 비교표: 단어가 길면 가로로 넘치므로 페이지 대신 표만 스크롤시킨다. */
+.note-table-wrap {
+  overflow-x: auto;
+  margin: 0 0 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.note-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.note-table th,
+.note-table td {
+  padding: 10px 13px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.note-table th {
+  background: var(--bg);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 첫 열은 대개 "구분" 축이라, 줄을 눈으로 따라가기 쉽게 강조한다. */
+.note-table td:first-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.note-table tbody tr:nth-child(even) {
+  background: var(--bg);
+}
+
+.note-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* 강조 박스 (암기법·주의·비교) */
+.note-tip {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--known);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.note-tip .tip-label {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--known);
+  border: 1px solid var(--known);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+/* 노트 끝: 같은 단원의 암기·문제 풀이로 이어가는 진입점 */
+.note-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 32px;
+}
+
+.note-next-step .next-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.note-next-step .next-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.note-next-step .next-actions .btn {
+  flex: 1;
+}
+
+.note-adjacent {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.note-adjacent .btn {
+  flex: 1;
+  font-size: 0.82rem;
+}
+
+/* 좁은 화면에서는 본문 들여쓰기가 글 폭을 너무 갉아먹어 줄인다. */
+@media (max-width: 480px) {
+  .note-section-body {
+    padding-left: 12px;
+  }
+
+  .note-section-head {
+    gap: 8px;
+    padding-right: 22px;
+  }
+}
