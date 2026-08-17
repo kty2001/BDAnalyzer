@@ -170,7 +170,7 @@ function renderFinished() {
   appEl.innerHTML = `
     <div class="summary-box">
       <div class="score">${correct} / ${results.length} 정답 (${accuracy}%)</div>
-      <div class="summary-meta">맞힘 ${correct}문항 · 틀림 ${wrong}문항</div>
+      <div class="summary-meta">정답 ${correct}문항 · 오답 ${wrong}문항</div>
       <div class="summary-actions">
         ${wrong > 0 ? `<button class="btn btn-dontknow" id="btn-retry-wrong">틀린 문제만 다시 풀기</button>` : ""}
         <a class="btn btn-primary" href="/">홈으로</a>
@@ -198,7 +198,9 @@ function render() {
 
   const question = currentQuestion();
   const answered = state.selected !== null;
-  const correctCount = [...state.sessionResults.values()].filter(Boolean).length;
+  const sessionResults = [...state.sessionResults.values()];
+  const correctCount = sessionResults.filter(Boolean).length;
+  const wrongCount = sessionResults.length - correctCount;
 
   const choices = question.choices
     .map((choice, i) => {
@@ -217,7 +219,7 @@ function render() {
 
   appEl.innerHTML = `
     <div class="study-header">
-      <span>${state.index + 1} / ${state.deck.length} · 맞힘 ${correctCount}</span>
+      <span>${state.index + 1} / ${state.deck.length} · 정답 ${correctCount} / 오답 ${wrongCount}</span>
       <button class="btn" id="btn-shuffle">셔플</button>
     </div>
     <div class="quiz-card">
