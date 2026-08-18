@@ -258,6 +258,72 @@ a:hover {
   color: var(--unknown);
 }
 
+/* 되돌리기(단원별 초기화): 트랙 머리글에 얹히므로 테두리 없이 작게 두고,
+   확인 대기 상태에서만 삭제 색을 띠게 한다. */
+.btn-reset {
+  align-self: center;
+  flex: 0 0 auto;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--text-muted);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.btn-reset:hover {
+  color: var(--unknown);
+  border-color: var(--border);
+}
+
+.btn-reset.confirming,
+.btn-reset-all.confirming {
+  border-color: var(--unknown);
+  color: var(--unknown);
+  font-weight: 600;
+}
+
+/* 홈 맨 아래 전체 초기화 영역. 실수로 누르지 않도록 본문과 떨어뜨려 둔다. */
+.reset-zone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.reset-zone .reset-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.reset-zone .reset-buttons {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+}
+
+.btn-reset-all {
+  flex: 1 1 auto;
+  font-size: 0.8rem;
+  padding: 7px 12px;
+  color: var(--text-muted);
+}
+
+.btn-reset-all:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn-reset-all:disabled:hover {
+  border-color: var(--border);
+}
+
 /* search */
 .search-form {
   display: flex;
@@ -322,8 +388,11 @@ a:hover {
   color: var(--text);
 }
 
+/* 되돌리기 버튼이 붙어 자식이 셋이 되면 space-between이 메타를 가운데로 벌리므로,
+   이름만 왼쪽에 두고 메타·버튼은 오른쪽에 붙인다. */
 .set-track .track-meta {
   text-align: right;
+  margin-left: auto;
 }
 
 .set-track .progress-bar {

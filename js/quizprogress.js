@@ -63,6 +63,14 @@ export function getWrongQuestions(progress, questions) {
   return questions.filter((q) => getQuestionStatus(progress, q) === "wrong");
 }
 
+/** 예상문제 풀이 기록을 전부 지운다 (플래시카드 기록 bda-progress는 건드리지 않는다). */
 export function resetQuizProgress() {
   localStorage.removeItem(STORAGE_KEY);
+}
+
+/** 세트 하나의 풀이 기록만 지운다. */
+export function resetQuizSetProgress(progress, setId) {
+  delete progress[setId];
+  saveQuizProgress(progress);
+  return progress;
 }
