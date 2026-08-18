@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>과목2-3. 통계 기법 이해 정리 노트 - 빅데이터분석기사</title>
+<meta name="description" content="과목2-3. 통계 기법 이해 정리 노트. 표본추출 · 확률의 기초 개념 · 확률분포 · 표본분포와 점추정·구간추정 등 5개 섹션의 핵심 개념을 표와 흐름으로 정리했습니다." />
+<link rel="canonical" href="https://bdanalyzer.tyoujungzz.workers.dev/pages/note/2-3" />
+<meta name="theme-color" content="#3457d5" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="과목2-3. 통계 기법 이해 정리 노트 - 빅데이터분석기사" />
+<meta property="og:description" content="과목2-3. 통계 기법 이해 정리 노트. 표본추출 · 확률의 기초 개념 · 확률분포 · 표본분포와 점추정·구간추정 등 5개 섹션의 핵심 개념을 표와 흐름으로 정리했습니다." />
+<meta property="og:url" content="https://bdanalyzer.tyoujungzz.workers.dev/pages/note/2-3" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="stylesheet" href="/css/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "과목2-3. 통계 기법 이해 정리 노트",
+  "description": "과목2-3. 통계 기법 이해 정리 노트. 표본추출 · 확률의 기초 개념 · 확률분포 · 표본분포와 점추정·구간추정 등 5개 섹션의 핵심 개념을 표와 흐름으로 정리했습니다.",
+  "inLanguage": "ko",
+  "url": "https://bdanalyzer.tyoujungzz.workers.dev/pages/note/2-3",
+  "articleSection": "빅데이터 탐색",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://bdanalyzer.tyoujungzz.workers.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "정리 노트",
+      "item": "https://bdanalyzer.tyoujungzz.workers.dev/pages/notes"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "과목2-3. 통계 기법 이해",
+      "item": "https://bdanalyzer.tyoujungzz.workers.dev/pages/note/2-3"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <h1 id="page-title">과목2-3. 통계 기법 이해 · 정리 노트</h1>
+    <a class="btn back-link" href="/">홈으로</a>
+  </div>
+  <div id="note-app">
+    <nav class="note-crumb"><a href="/">홈</a> › <a href="/pages/notes">정리 노트</a></nav>
+    <div class="note-meta">빅데이터 탐색</div>
+    <details class="note-toc"><summary>목차 <span class="toc-count">5개 섹션</span></summary><ol class="toc-list"><li><a href="#note-sec-1"><span class="toc-no">01</span>표본추출</a></li><li><a href="#note-sec-2"><span class="toc-no">02</span>확률의 기초 개념</a></li><li><a href="#note-sec-3"><span class="toc-no">03</span>확률분포</a></li><li><a href="#note-sec-4"><span class="toc-no">04</span>표본분포와 점추정·구간추정</a></li><li><a href="#note-sec-5"><span class="toc-no">05</span>가설검정</a></li></ol></details>
+    <div class="note-controls">
+      <button type="button" class="btn btn-small" id="toggle-all">모두 펼치기</button>
+    </div>
+    <div class="note-sections"><details class="note-section" id="note-sec-1"><summary class="note-section-head"><span class="sec-no">01</span><span class="sec-title">표본추출</span></summary><div class="note-section-body"><p class="note-p">전체를 다 조사할 수 없으니 <strong>일부만 뽑아서 전체를 추측한다</strong> — 이것이 통계의 출발점이다. 추출 방법 네 가지는 이름이 비슷해 섞이기 쉬운데, <strong>집락추출과 층화추출의 동질/이질 방향</strong>이 가장 자주 나오는 함정이다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>구분</th><th>전수조사</th><th>표본조사</th></tr></thead><tbody><tr><td>대상</td><td>모집단 전체</td><td>일부만 추출</td></tr><tr><td>비용·시간</td><td>많이 듦</td><td>적게 듦</td></tr></tbody></table></div><div class="note-table-wrap"><table class="note-table"><thead><tr><th>방법</th><th>뽑는 방식</th><th>집단 내부</th><th>집단끼리</th></tr></thead><tbody><tr><td>랜덤 추출법</td><td>무작위로 뽑음</td><td>—</td><td>—</td></tr><tr><td>계통 추출법</td><td>번호를 매겨 일정 간격으로 뽑음</td><td>—</td><td>—</td></tr><tr><td>집락(군집) 추출법</td><td>여러 군집으로 나눈 뒤 <strong>군집을 통째로</strong> 골라 뽑음</td><td>이질적</td><td>동질적</td></tr><tr><td>층화 추출법</td><td>층으로 나눈 뒤 <strong>각 층에서 조금씩</strong> 뽑음</td><td>동질적</td><td>이질적</td></tr></tbody></table></div><div class="note-tip"><span class="tip-label">암기</span><span class="tip-text"><strong>층화는 층 안이 비슷하고(동질), 집락은 집락 안이 다양하다(이질).</strong> 층화에서 각 층의 비율대로 뽑으면 비례 층화 추출법이다.</span></div><ul class="note-list"><li><strong>복원추출 vs 비복원추출</strong> — 뽑은 데이터를 다시 넣고 뽑느냐, 빼고 뽑느냐</li><li><strong>깁스 샘플링</strong> — 복잡한 확률분포에서 MCMC 기반으로 조건부 확률을 이용해 표본을 뽑는 방법</li></ul></div></details><details class="note-section" id="note-sec-2"><summary class="note-section-head"><span class="sec-no">02</span><span class="sec-title">확률의 기초 개념</span></summary><div class="note-section-body"><p class="note-p">가설검정으로 가기 전에 필요한 최소한의 확률 용어다. 특히 <strong>독립사건과 배반사건은 전혀 다른 개념</strong>인데 이름이 비슷해 바꿔 놓는 문제가 나온다.</p><ul class="note-list"><li><strong>확률</strong> — 통계적 현상의 확실함을 나타내는 척도 (수학적 확률 / 통계적 확률)</li><li><strong>표본공간</strong> — 통계적 실험에서 일어날 수 있는 모든 가능한 결과</li><li><strong>사건</strong> — 반복된 시행 결과로 나타나는 표본공간의 부분집합</li><li><strong>확률변수</strong> — 표본공간의 각 원소에 값을 대응시키는 함수</li><li><strong>조건부 확률</strong> — 사건 B가 일어났을 때 A가 일어날 확률. P(A|B) = P(A∩B) / P(B)</li><li><strong>독립사건</strong> — 서로 영향을 주지 않는 사건. P(A|B) = P(A)</li><li><strong>배반사건</strong> — 동시에 일어날 수 없는 사건. P(A∩B) = ∅</li><li><strong>베이즈 정리</strong> — 사전확률과 사후확률의 관계. P(A|B) = P(B|A) × P(A) / P(B)</li></ul><div class="note-tip"><span class="tip-label">주의</span><span class="tip-text">독립은 "서로 영향이 없다", 배반은 "동시에 못 일어난다"이다. 배반사건은 한쪽이 일어나면 다른 쪽이 절대 안 일어나므로 오히려 <strong>강하게 영향을 주는</strong> 관계다.</span></div></div></details><details class="note-section" id="note-sec-3"><summary class="note-section-head"><span class="sec-no">03</span><span class="sec-title">확률분포</span></summary><div class="note-section-body"><p class="note-p">분포는 <strong>셀 수 있는가(이산) 없는가(연속)</strong>로 먼저 갈리고, 그다음 각 분포가 어떤 상황을 나타내는지를 묻는다. 이산분포는 베르누이에서 가지를 뻗어 나가는 계보로 이해하면 외우기 쉽다.</p><ul class="note-list"><li><strong>이산확률분포</strong> — 값을 셀 수 있는 분포, <strong>확률질량함수</strong>로 표현</li><li><strong>연속확률분포</strong> — 값을 셀 수 없는 분포, <strong>확률밀도함수</strong>로 표현</li></ul><div class="note-table-wrap"><table class="note-table"><thead><tr><th>이산분포</th><th>나타내는 상황</th><th>예시</th></tr></thead><tbody><tr><td>베르누이분포</td><td>결과가 두 가지 중 하나인 <strong>한 번</strong>의 시행</td><td>동전 한 번 던지기, 합격/불합격</td></tr><tr><td>이항분포</td><td>N번 시행 중 K번 성공할 확률</td><td>동전 20번 던져 앞면이 나오는 횟수</td></tr><tr><td>기하분포</td><td><strong>처음 성공</strong>할 때까지의 시행 횟수</td><td>첫 앞면이 나올 때까지 던진 횟수</td></tr><tr><td>음이항분포</td><td><strong>r번 성공</strong>할 때까지의 시행 횟수</td><td>앞면 3번 나올 때까지 던진 횟수</td></tr><tr><td>초기하분포</td><td>N개 중 <strong>비복원</strong>으로 n번 뽑아 k번 나올 확률</td><td>불량품 뽑기 (다시 넣지 않음)</td></tr><tr><td>다항분포</td><td>각 시행이 여러 결과를 가질 때</td><td>주사위 20번 던져 각 면이 나온 횟수</td></tr><tr><td>포아송분포</td><td><strong>단위 시간·공간</strong>에 사건이 몇 번 일어나는가</td><td>하루 출생자 수, 시간당 전화 수</td></tr></tbody></table></div><div class="note-tip"><span class="tip-label">암기</span><span class="tip-text">베르누이 → 이항 → 기하 → 음이항 → 초기하 → 다항을 거쳐 포아송에 닿는다</span></div><div class="note-table-wrap"><table class="note-table"><thead><tr><th>연속분포</th><th>성격</th></tr></thead><tbody><tr><td>균일분포</td><td>모든 값이 같은 확률</td></tr><tr><td>정규분포</td><td>평균 주변에 몰린 종 모양. N(μ, σ²)로 표기 (키, IQ, 시험성적)</td></tr><tr><td>표준정규분포</td><td>평균 0, 표준편차 1인 정규분포. Z = (X − μ) / σ</td></tr><tr><td>t분포</td><td>정규분포와 비슷하나 꼬리가 더 두껍고 김</td></tr><tr><td>카이제곱분포</td><td>독립인 표준정규분포 변수들을 제곱해 더한 분포</td></tr><tr><td>F분포</td><td>서로 다른 두 카이제곱분포의 비율</td></tr><tr><td>지수분포</td><td>사건과 사건 사이의 시간 간격</td></tr><tr><td>감마분포</td><td>지수분포의 일반화</td></tr><tr><td>베타분포</td><td>두 모수 α, β에 대한 0~1 사이의 비율</td></tr></tbody></table></div><p class="note-p">세 분포는 <strong>어떤 검정에 쓰이는지</strong>로 함께 물어보니 용도까지 붙여 외운다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>분포</th><th>쓰이는 검정</th></tr></thead><tbody><tr><td>t분포</td><td>표본이 30개 미만인 집단의 평균 검정 (T검정)</td></tr><tr><td>카이제곱분포</td><td>두 집단의 동질성 검정, 단일 집단의 모분산 검정</td></tr><tr><td>F분포</td><td>분산 동질성 검정(F검정), 세 집단 이상의 평균 검정(ANOVA)</td></tr></tbody></table></div></div></details><details class="note-section" id="note-sec-4"><summary class="note-section-head"><span class="sec-no">04</span><span class="sec-title">표본분포와 점추정·구간추정</span></summary><div class="note-section-body"><p class="note-p">표본으로 모집단을 추측하는 이론적 근거가 <strong>중심극한정리</strong>이고, 그 위에서 값 하나로 찍는 점추정과 범위로 잡는 구간추정이 나온다.</p><ul class="note-list"><li><strong>중심극한정리</strong> — 표본 크기가 충분히 크면(보통 30개 이상) <strong>모집단의 분포와 상관없이</strong> 표본평균의 분포가 정규분포에 가까워진다</li><li><strong>표본평균의 표준오차</strong> — SE = σ / √n. 표본이 커질수록 오차가 작아진다</li></ul><p class="note-p">좋은 추정량이 갖춰야 할 성질 네 가지는 이름과 뜻을 짝짓는 문제로 나온다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>성질</th><th>뜻</th></tr></thead><tbody><tr><td>불편성 (Unbiasedness)</td><td>추정량의 기댓값이 실제 모수와 같음</td></tr><tr><td>효율성 (Efficiency)</td><td>여러 추정량 중 분산이 더 작음</td></tr><tr><td>일치성 (Consistency)</td><td>표본이 커질수록 실제 모수에 가까워짐</td></tr><tr><td>충족성 (Sufficiency)</td><td>모집단의 정보를 최대한 반영함</td></tr></tbody></table></div><div class="note-tip"><span class="tip-label">암기</span><span class="tip-text"><strong>불효일충</strong> (불편성·효율성·일치성·충족성)</span></div><ul class="note-list"><li><strong>평균제곱오차(MSE)</strong> — 점추정에서 추정량과 실제 모수 사이의 평균적인 오차 크기</li><li><strong>구간추정</strong> — 모수가 들어 있을 구간을 추정한다. 신뢰수준은 95%, 99%를 주로 쓴다<ul class="note-sublist"><li><strong>모분산을 아는 경우</strong> — Z분포 이용</li><li><strong>모분산을 모르는 경우</strong> — 자유도 n−1인 t분포 이용</li></ul></li></ul></div></details><details class="note-section" id="note-sec-5"><summary class="note-section-head"><span class="sec-no">05</span><span class="sec-title">가설검정</span></summary><div class="note-section-body"><p class="note-p">"차이가 있다"를 주장하려면 <strong>"차이가 없다"를 먼저 세워 놓고 그것을 무너뜨린다.</strong> 이 뒤집힌 구조가 가설검정의 핵심이고, 여기서 나오는 두 종류의 오류가 가장 중요한 출제 포인트다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>귀무가설 (H0)</td><td>일반적으로 생각하는 가설 — "차이가 없다"</td></tr><tr><td>대립가설 (H1)</td><td>기각을 통해 증명하고자 하는 가설 — "차이가 있다"</td></tr></tbody></table></div><ul class="note-list"><li><strong>검정통계량</strong> — 표본으로 계산해 귀무가설의 기각 여부를 정하는 통계량 (p-value를 결정)</li><li><strong>유의수준(α)</strong> — 귀무가설이 참인데도 기각해 버리는 오류를 허용하는 한계 (보통 0.05)</li><li><strong>기각역</strong> — 검정통계량이 이 구간에 떨어지면 귀무가설을 버리고 대립가설을 택하게 되는 구간</li></ul><div class="note-table-wrap"><table class="note-table"><thead><tr><th>실제 / 판단</th><th>귀무가설을 기각하지 않음</th><th>귀무가설을 기각함</th></tr></thead><tbody><tr><td><strong>H0가 참</strong></td><td>옳은 결정</td><td><strong>1종 오류 (α)</strong></td></tr><tr><td><strong>H0가 거짓</strong></td><td><strong>2종 오류 (β)</strong></td><td>옳은 결정 (검정력 = 1 − β)</td></tr></tbody></table></div><div class="note-tip"><span class="tip-label">암기</span><span class="tip-text">1종 오류는 <strong>없는 차이를 있다고</strong> 하는 것(억울한 유죄), 2종 오류는 <strong>있는 차이를 없다고</strong> 하는 것(놓친 범인). 유의수준 α는 1종 오류 쪽이다.</span></div><ul class="note-list"><li><strong>가설검정 절차</strong> — 가설 설정 → 검증 방향 결정(양측/단측) → 검정 방법·표본유형 결정 → 검정통계량 계산과 기각역 판단</li><li><strong>양측검정 vs 단측검정</strong> — 대립가설이 "같지 않다"면 양측, "크다/작다"면 단측</li></ul><div class="note-table-wrap"><table class="note-table"><thead><tr><th>t검정 종류</th><th>비교 대상</th></tr></thead><tbody><tr><td>일표본 t검정</td><td>하나의 모집단 평균을 기준값과 비교</td></tr><tr><td>대응표본 t검정</td><td>동일한 모집단의 전후 평균 비교</td></tr><tr><td>독립표본 t검정</td><td>서로 다른 두 모집단의 평균 비교</td></tr></tbody></table></div></div></details></div>
+    <div class="note-footer"><div class="note-next-step"><span class="next-label">이어서 학습하기</span><div class="next-actions"><a class="btn btn-primary" href="/pages/study.html?set=2-3">플래시카드 학습</a><a class="btn" href="/pages/quiz.html?set=2-3">예상문제 풀기</a></div></div><div class="note-adjacent"><a class="btn" href="/pages/note/2-2">← 과목2-2. 데이터 탐색</a><a class="btn" href="/pages/note/3-1">과목3-1. 분석 모형 설계 →</a></div></div>
+  </div>
+  <footer class="site-footer">
+    <a href="/pages/about.html">사이트 소개</a>
+    <a href="/pages/privacy.html">개인정보처리방침</a>
+    <a href="/pages/contact.html">문의하기</a>
+  </footer>
+</div>
+<script type="module" src="/js/note.js"></script>
+<script type="module" src="/js/menu.js"></script>
+</body>
+</html>

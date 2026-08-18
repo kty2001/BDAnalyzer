@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>과목1-3. 데이터 수집 및 저장 계획 정리 노트 - 빅데이터분석기사</title>
+<meta name="description" content="과목1-3. 데이터 수집 및 저장 계획 정리 노트. 데이터 수집 · 데이터 유형 및 속성 · 데이터 비식별화 · 데이터 품질 등 5개 섹션의 핵심 개념을 표와 흐름으로 정리했습니다." />
+<link rel="canonical" href="https://bdanalyzer.tyoujungzz.workers.dev/pages/note/1-3" />
+<meta name="theme-color" content="#3457d5" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="과목1-3. 데이터 수집 및 저장 계획 정리 노트 - 빅데이터분석기사" />
+<meta property="og:description" content="과목1-3. 데이터 수집 및 저장 계획 정리 노트. 데이터 수집 · 데이터 유형 및 속성 · 데이터 비식별화 · 데이터 품질 등 5개 섹션의 핵심 개념을 표와 흐름으로 정리했습니다." />
+<meta property="og:url" content="https://bdanalyzer.tyoujungzz.workers.dev/pages/note/1-3" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="stylesheet" href="/css/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "과목1-3. 데이터 수집 및 저장 계획 정리 노트",
+  "description": "과목1-3. 데이터 수집 및 저장 계획 정리 노트. 데이터 수집 · 데이터 유형 및 속성 · 데이터 비식별화 · 데이터 품질 등 5개 섹션의 핵심 개념을 표와 흐름으로 정리했습니다.",
+  "inLanguage": "ko",
+  "url": "https://bdanalyzer.tyoujungzz.workers.dev/pages/note/1-3",
+  "articleSection": "빅데이터 분석 기획",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://bdanalyzer.tyoujungzz.workers.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "정리 노트",
+      "item": "https://bdanalyzer.tyoujungzz.workers.dev/pages/notes"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "과목1-3. 데이터 수집 및 저장 계획",
+      "item": "https://bdanalyzer.tyoujungzz.workers.dev/pages/note/1-3"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <h1 id="page-title">과목1-3. 데이터 수집 및 저장 계획 · 정리 노트</h1>
+    <a class="btn back-link" href="/">홈으로</a>
+  </div>
+  <div id="note-app">
+    <nav class="note-crumb"><a href="/">홈</a> › <a href="/pages/notes">정리 노트</a></nav>
+    <div class="note-meta">빅데이터 분석 기획</div>
+    <details class="note-toc"><summary>목차 <span class="toc-count">5개 섹션</span></summary><ol class="toc-list"><li><a href="#note-sec-1"><span class="toc-no">01</span>데이터 수집</a></li><li><a href="#note-sec-2"><span class="toc-no">02</span>데이터 유형 및 속성</a></li><li><a href="#note-sec-3"><span class="toc-no">03</span>데이터 비식별화</a></li><li><a href="#note-sec-4"><span class="toc-no">04</span>데이터 품질</a></li><li><a href="#note-sec-5"><span class="toc-no">05</span>데이터 적재 및 저장</a></li></ol></details>
+    <div class="note-controls">
+      <button type="button" class="btn btn-small" id="toggle-all">모두 펼치기</button>
+    </div>
+    <div class="note-sections"><details class="note-section" id="note-sec-1"><summary class="note-section-head"><span class="sec-no">01</span><span class="sec-title">데이터 수집</span></summary><div class="note-section-body"><p class="note-p">데이터를 <strong>어디서 어떻게 끌어오는가</strong>를 다룬다. 수집 기술은 이름만 보고 용도를 고르는 문제로 나오는데, <strong>데이터 형태(정형/반정형/비정형)마다 쓰는 기술이 다르다</strong>는 점이 핵심 출제 포인트다.</p><ul class="note-list"><li><strong>데이터 수집 절차</strong> — 수집대상 선정 → 데이터 수집·세부계획 수립 → 테스트 수집 실행</li></ul><div class="note-table-wrap"><table class="note-table"><thead><tr><th>기술</th><th>설명</th></tr></thead><tbody><tr><td>ETL</td><td>추출·변환·적재 3단계로 DB에 데이터를 적재</td></tr><tr><td>FTP</td><td>TCP/IP 네트워크에서 파일을 교환하는 통신 규약</td></tr><tr><td>API</td><td>응용 프로그램 사이에서 데이터를 주고받는 인터페이스</td></tr><tr><td>스쿱 (Sqoop)</td><td>RDBMS ↔ 하둡 사이의 대용량 데이터 전송</td></tr><tr><td>플럼 (Flume)</td><td>대량 로그 데이터를 수집·전송하는 분산형 서비스</td></tr><tr><td>크롤링 (Crawling)</td><td>웹 상의 데이터를 탐색·수집</td></tr></tbody></table></div><div class="note-table-wrap"><table class="note-table"><thead><tr><th>데이터 형태</th><th>수집 기술</th></tr></thead><tbody><tr><td>정형</td><td>ETL, FTP, Open API</td></tr><tr><td>반정형</td><td>Sensing, Streaming, Flume, Scribe, Chukwa</td></tr><tr><td>비정형</td><td>Crawling, RSS, Open API, FTP, Scrapy, Apache Kafka</td></tr></tbody></table></div><div class="note-tip"><span class="tip-label">주의</span><span class="tip-text">Open API와 FTP는 정형·비정형 양쪽에 걸쳐 있다. "이 기술은 어느 형태 전용인가"로 단정하는 선택지는 의심해 볼 것.</span></div></div></details><details class="note-section" id="note-sec-2"><summary class="note-section-head"><span class="sec-no">02</span><span class="sec-title">데이터 유형 및 속성</span></summary><div class="note-section-body"><p class="note-p">데이터를 나누는 <strong>기준이 다섯 가지</strong>나 되고, 시험은 그중 어느 기준의 분류인지를 묻는다. 기준 이름과 그 아래 항목을 짝지어 정리해 둔다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>분류 기준</th><th>유형</th><th>예시</th></tr></thead><tbody><tr><td>형태</td><td>정형 — 행과 열로 구조화</td><td>관계형DB, 엑셀, CSV</td></tr><tr><td>형태</td><td>반정형 — 메타데이터를 품고 있음</td><td>HTML, XML, JSON, RDF</td></tr><tr><td>형태</td><td>비정형 — 구조화되지 않은 자유 형태</td><td>SNS 글, 유튜브 영상, 음원</td></tr><tr><td>표현 방식</td><td>정량적 — 수치로 측정</td><td>온도, 풍속</td></tr><tr><td>표현 방식</td><td>정성적 — 언어·문자로 특징 설명</td><td>기상특보, 주관식 응답</td></tr><tr><td>가역성</td><td>가역 — 원본 복원 가능</td><td>암호화된 데이터</td></tr><tr><td>가역성</td><td>비가역 — 복원 불가능</td><td>해시 처리된 데이터</td></tr><tr><td>발생 위치</td><td>내부 — 조직 내부에서 생성</td><td>사내 거래 기록</td></tr><tr><td>발생 위치</td><td>외부 — 외부 기관·정부에서 수집</td><td>공공데이터 (검증·가공 필요)</td></tr></tbody></table></div><p class="note-p">분석 목적에 따른 분류는 통계 단원(2-3)과 모델 선택(3-1)까지 계속 쓰이니 특히 정확히 알아 둔다.</p><ul class="note-list"><li><strong>수치형(양적)</strong><ul class="note-sublist"><li><strong>연속형</strong> — 값 사이가 끊기지 않음 (키, 온도)</li><li><strong>이산형</strong> — 셀 수 있는 값 (고객수, 판매건수)</li></ul></li><li><strong>범주형(질적)</strong><ul class="note-sublist"><li><strong>명목형</strong> — 순서 없는 구분 (성별, 혈액형)</li><li><strong>순서형</strong> — 순서가 있는 구분 (학점, 만족도 등급)</li></ul></li></ul><ul class="note-list"><li><strong>전처리 vs 후처리</strong><ul class="note-sublist"><li><strong>전처리</strong> — 필터링(오류 탐색·보정·삭제·중복확인), 변환(평활화·집계·일반화·정규화·속성생성), 정제(결측치 처리, 이상치 식별·제거)</li><li><strong>후처리</strong> — 통합(추가 속성 통합), 축소(불필요 항목 제거), 변환</li></ul></li></ul></div></details><details class="note-section" id="note-sec-3"><summary class="note-section-head"><span class="sec-no">03</span><span class="sec-title">데이터 비식별화</span></summary><div class="note-section-body"><p class="note-p">1-1에서 본 개인정보·가명정보·익명정보를 <strong>실제로 어떻게 만드는가</strong>가 이 절이다. 5가지 기법은 예시와 함께 외우면 헷갈리지 않는다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>기법</th><th>방식</th><th>예시</th><th>세부 방법</th></tr></thead><tbody><tr><td>가명처리</td><td>식별 가능 데이터를 다른 값으로 대체</td><td>실명·나이 → 수강생A·40대</td><td>휴리스틱 가명화, 암호화, 교환</td></tr><tr><td>총계처리</td><td>개인정보에 통계값을 적용</td><td>170cm·180cm → 평균키 175cm</td><td>부분총계, 라운딩, 재배열</td></tr><tr><td>데이터 삭제</td><td>특정 식별 데이터를 지움</td><td>생년월일 1994-03-07 → 1990년대 출생</td><td>식별자 삭제·부분삭제, 레코드 삭제, 식별요소 전부삭제</td></tr><tr><td>데이터 범주화</td><td>값을 그룹 대푯값·구간값으로 변환</td><td>35세 → 30~40세</td><td>감추기, 랜덤 라운딩, 범위 방법, 제어 라운딩</td></tr><tr><td>데이터 마스킹</td><td>값의 전부/일부를 잡음·공백으로 대체</td><td>010-1234-5678 → 010-●●●●-5678</td><td>임의 잡음(노이즈) 추가, 공백과 대체</td></tr></tbody></table></div><p class="note-p">적정성 평가 모델 세 가지는 <strong>뒤로 갈수록 더 강한 보호</strong>이며, 각각 막아내는 공격이 정해져 있다. 이 짝을 바꿔 놓는 문제가 자주 나온다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>모델</th><th>방식</th><th>막아내는 공격</th></tr></thead><tbody><tr><td>k-익명성</td><td>같은 값이 k개 이상 존재하게 해 개인 특정을 막음</td><td>연결 공격</td></tr><tr><td>l-다양성</td><td>민감정보의 다양성을 높여 추론 가능성을 낮춤 (k-익명성의 약점 보완)</td><td>동질성 공격, 배경지식에 의한 공격</td></tr><tr><td>t-근접성</td><td>민감정보의 분포 쏠림을 낮춰 추론을 더 어렵게 함</td><td>쏠림 공격, 유사성 공격</td></tr></tbody></table></div><ul class="note-list"><li><strong>차등정보보호</strong> — 개인정보를 수많은 다른 데이터·노이즈와 조합해, 개인정보 침해 없이 전체 패턴만 발견하게 하는 기법 (섭동, 이중지수분포 활용)</li><li><strong>마이데이터</strong> — 기업이 수집한 개인데이터를 제3자에게 공유하도록 요구할 수 있는 <strong>개인정보 전송요구권</strong></li></ul></div></details><details class="note-section" id="note-sec-4"><summary class="note-section-head"><span class="sec-no">04</span><span class="sec-title">데이터 품질</span></summary><div class="note-section-body"><p class="note-p">품질 요소는 <strong>자료마다 개수가 다르게 정리돼 있어</strong> 개수를 묻는 문제보다 "다음 중 품질 기준이 아닌 것은?" 형태로 나온다. 대표 항목을 넉넉히 알아 두는 편이 안전하다.</p><ul class="note-list"><li><strong>품질 기준(기본 7가지)</strong> — 완전성, 정확성, 일관성, 최신성, 유효성, 접근성, 보안성</li><li><strong>품질 요소(확장 10가지)</strong> — 정확성, 유효성, 완전성, 정합성, 유일성, 유용성, 적시성, 보안성, 안전성, 일관성</li><li><strong>품질 진단 절차</strong> — 진단 대상 정의 → 품질 진단 실시 → 진단 결과 분석</li><li><strong>품질 개선 절차</strong> — 개선 계획 수립 → 개선 수행 → 품질 통제</li></ul></div></details><details class="note-section" id="note-sec-5"><summary class="note-section-head"><span class="sec-no">05</span><span class="sec-title">데이터 적재 및 저장</span></summary><div class="note-section-body"><p class="note-p">모아 온 데이터를 <strong>어디에 담는가</strong>이다. 분산 파일 시스템(GFS·HDFS) → 데이터베이스(RDB·NoSQL) → 저장소 형태(DAS·NAS·SAN) → 목적별 저장소(DW·마트·레이크) → 하둡 생태계 순으로 범위가 넓어진다.</p><ul class="note-list"><li><strong>ETL 3단계</strong> — 추출(Extraction, 원천 데이터 읽기) → 변환(Transformation, 저장소 형식에 맞게 변경) → 적재(Loading, 타겟 저장소에 저장)</li></ul><div class="note-table-wrap"><table class="note-table"><thead><tr><th>구분</th><th>GFS</th><th>HDFS</th></tr></thead><tbody><tr><td>주체</td><td>구글의 분산 파일 시스템</td><td>GFS 기반 오픈소스</td></tr><tr><td>구성</td><td>마스터(관리·통제), 청크서버(물리 저장 처리), 클라이언트(어플리케이션)</td><td>마스터노드(네임노드), 슬레이브노드(데이터노드)</td></tr><tr><td>특징</td><td>—</td><td>블록 크기 기본 64MB (변경 가능)</td></tr></tbody></table></div><div class="note-table-wrap"><table class="note-table"><thead><tr><th>구분</th><th>관계형 데이터베이스</th><th>NoSQL</th></tr></thead><tbody><tr><td>대상</td><td>정형 데이터</td><td>비정형 데이터</td></tr><tr><td>강점</td><td>데이터 무결성 보장</td><td>확장성·가용성</td></tr><tr><td>예</td><td>MySQL, MariaDB, Oracle</td><td>키-값(Redis, DynamoDB), 열(HBase, Cassandra), 문서(MongoDB, CouchDB), 그래프(Neo4j, Neptune)</td></tr></tbody></table></div><div class="note-table-wrap"><table class="note-table"><thead><tr><th>저장소</th><th>연결 방식</th></tr></thead><tbody><tr><td>DAS</td><td>서버와 저장소를 직접 연결</td></tr><tr><td>NAS</td><td>LAN을 통해 여러 컴퓨터가 저장소를 공유</td></tr><tr><td>SAN</td><td>고속 네트워크·스위치로 연결</td></tr></tbody></table></div><ul class="note-list"><li><strong>병렬 DBMS</strong> — 데이터를 병렬 처리해 성능을 높임. 공유 메모리 / 공유 디스크 / Shared Nothing 구조 (VoltDB, SAP HANA, Vertica)</li><li><strong>분산 DBMS</strong> — 네트워크로 연결된 여러 DB를 하나처럼 사용. <strong>위치 투명성</strong>을 제공하고 확장성·가용성이 뛰어나지만 데이터 일관성 관리가 어렵다</li></ul><p class="note-p">목적별 저장소 셋은 "형태를 정해 두고 담느냐, 날것으로 담느냐"로 갈린다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>저장소</th><th>성격</th></tr></thead><tbody><tr><td>데이터 웨어하우스(DW)</td><td>주제지향성·데이터 통합·시계열성·비휘발성(읽기 전용). 구성요소는 ETL과 ODS(여러 DBMS에서 추출한 데이터를 임시 저장)</td></tr><tr><td>데이터 마트</td><td>DW를 특정 목적에 맞게 작게 떼어낸 부분집합</td></tr><tr><td>데이터 레이크</td><td>소셜·센서·이미지·영상까지 <strong>원본 형태 그대로</strong> 실시간 수집·정제·통합. 유연하지만 직접 관리·분석하기엔 부적합해 별도 분산 프레임워크가 필요</td></tr></tbody></table></div><ul class="note-list"><li><strong>하둡(Hadoop)</strong> — 여러 대의 컴퓨터를 연결해 대량의 데이터를 나눠 처리하는 오픈소스 도구</li><li><strong>하둡 코어프로젝트</strong> — HDFS(분산 파일 시스템)와 MapReduce(Map 단계에서 Key/Value로 변환, Reduce 단계에서 결과 집계)</li><li><strong>하둡 에코시스템</strong><ul class="note-sublist"><li>분산 코디네이터 — Zookeeper</li><li>분산 리소스관리 — YARN, Mesos</li><li>데이터 저장 — HBase, HDFS, Kudu</li><li>데이터 수집 — Chukwa, Flume, Scribe, Kafka</li><li>데이터 처리 — Pig, Mahout, Spark, Impala, Hive, MapReduce</li></ul></li></ul></div></details></div>
+    <div class="note-footer"><div class="note-next-step"><span class="next-label">이어서 학습하기</span><div class="next-actions"><a class="btn btn-primary" href="/pages/study.html?set=1-3">플래시카드 학습</a><a class="btn" href="/pages/quiz.html?set=1-3">예상문제 풀기</a></div></div><div class="note-adjacent"><a class="btn" href="/pages/note/1-2">← 과목1-2. 데이터 분석 계획</a><a class="btn" href="/pages/note/2-1">과목2-1. 데이터 전처리 →</a></div></div>
+  </div>
+  <footer class="site-footer">
+    <a href="/pages/about.html">사이트 소개</a>
+    <a href="/pages/privacy.html">개인정보처리방침</a>
+    <a href="/pages/contact.html">문의하기</a>
+  </footer>
+</div>
+<script type="module" src="/js/note.js"></script>
+<script type="module" src="/js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>과목4-2. 분석 결과 해석 및 활용 정리 노트 - 빅데이터분석기사</title>
+<meta name="description" content="과목4-2. 분석 결과 해석 및 활용 정리 노트. 분석 결과 해석 · 주성분분석(PCA) 결과 해석 · 비즈니스 기여도 평가 · 분석 결과 시각화 등 5개 섹션의 핵심 개념을 표와 흐름으로 정리했습니다." />
+<link rel="canonical" href="https://bdanalyzer.tyoujungzz.workers.dev/pages/note/4-2" />
+<meta name="theme-color" content="#3457d5" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="과목4-2. 분석 결과 해석 및 활용 정리 노트 - 빅데이터분석기사" />
+<meta property="og:description" content="과목4-2. 분석 결과 해석 및 활용 정리 노트. 분석 결과 해석 · 주성분분석(PCA) 결과 해석 · 비즈니스 기여도 평가 · 분석 결과 시각화 등 5개 섹션의 핵심 개념을 표와 흐름으로 정리했습니다." />
+<meta property="og:url" content="https://bdanalyzer.tyoujungzz.workers.dev/pages/note/4-2" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="stylesheet" href="/css/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "과목4-2. 분석 결과 해석 및 활용 정리 노트",
+  "description": "과목4-2. 분석 결과 해석 및 활용 정리 노트. 분석 결과 해석 · 주성분분석(PCA) 결과 해석 · 비즈니스 기여도 평가 · 분석 결과 시각화 등 5개 섹션의 핵심 개념을 표와 흐름으로 정리했습니다.",
+  "inLanguage": "ko",
+  "url": "https://bdanalyzer.tyoujungzz.workers.dev/pages/note/4-2",
+  "articleSection": "빅데이터 결과 해석",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://bdanalyzer.tyoujungzz.workers.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "정리 노트",
+      "item": "https://bdanalyzer.tyoujungzz.workers.dev/pages/notes"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "과목4-2. 분석 결과 해석 및 활용",
+      "item": "https://bdanalyzer.tyoujungzz.workers.dev/pages/note/4-2"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <h1 id="page-title">과목4-2. 분석 결과 해석 및 활용 · 정리 노트</h1>
+    <a class="btn back-link" href="/">홈으로</a>
+  </div>
+  <div id="note-app">
+    <nav class="note-crumb"><a href="/">홈</a> › <a href="/pages/notes">정리 노트</a></nav>
+    <div class="note-meta">빅데이터 결과 해석</div>
+    <details class="note-toc"><summary>목차 <span class="toc-count">5개 섹션</span></summary><ol class="toc-list"><li><a href="#note-sec-1"><span class="toc-no">01</span>분석 결과 해석</a></li><li><a href="#note-sec-2"><span class="toc-no">02</span>주성분분석(PCA) 결과 해석</a></li><li><a href="#note-sec-3"><span class="toc-no">03</span>비즈니스 기여도 평가</a></li><li><a href="#note-sec-4"><span class="toc-no">04</span>분석 결과 시각화</a></li><li><a href="#note-sec-5"><span class="toc-no">05</span>분석 결과 활용</a></li></ol></details>
+    <div class="note-controls">
+      <button type="button" class="btn btn-small" id="toggle-all">모두 펼치기</button>
+    </div>
+    <div class="note-sections"><details class="note-section" id="note-sec-1"><summary class="note-section-head"><span class="sec-no">01</span><span class="sec-title">분석 결과 해석</span></summary><div class="note-section-body"><p class="note-p">만든 결과를 <strong>읽어내는</strong> 절이다. 시험에서는 박스플롯이나 Summary 출력, 회귀분석 표를 주고 무엇을 알 수 있는지 고르게 하므로, "이 그림에서 알 수 있는 것 / 알 수 없는 것"의 경계가 중요하다.</p><ul class="note-list"><li><strong>박스플롯 해석</strong><ul class="note-sublist"><li>분포가 넓으면 상대적으로 분산이 크다</li><li>Q2(중앙값)의 위치가 높으면 중앙값이 크다</li><li>MAX를 벗어난 점이 있으면 이상치가 있다</li><li><strong>평균은 박스플롯만으로는 알 수 없다</strong></li></ul></li></ul><div class="note-tip"><span class="tip-label">주의</span><span class="tip-text">"박스플롯으로 평균을 알 수 있다"는 선택지는 틀린 것이다. 박스플롯은 중앙값 기준이다.</span></div><ul class="note-list"><li><strong>Summary 함수 결과 해석</strong><ul class="note-sublist"><li>Mean·Median이 있으면 수치형 변수, 집단 빈도수만 있으면 범주형 변수</li><li>Median이 Mean보다 작으면 왜도가 0보다 크다 (오른쪽 꼬리)</li><li>범주 비율이 크게 불균형하면 다운샘플링·오버샘플링을 고려</li></ul></li><li><strong>히트맵 해석</strong> — 색으로 변수 간 상관관계를 파악. 강한 상관이 보이면 <strong>다중공선성</strong> 가능성을 확인하고 PCA 차원축소나 변수 제거로 대응</li><li><strong>회귀분석 ANOVA표 해석</strong><ul class="note-sublist"><li>회귀모형 F분포의 p-value가 0.05보다 작으면 모형이 유의</li><li>개별 변수의 p-value가 0.05보다 작으면 그 회귀계수가 유의</li><li>유의하지 않은 변수를 제거할지는 연구자의 판단이다</li></ul></li><li><strong>전체 데이터 수</strong> — 회귀 자유도 + 잔차 자유도 + 1</li></ul><ul class="note-list"><li><strong>해석 가능한 모형</strong> — 선형회귀, 로지스틱회귀, 의사결정나무. 간단하고 직관적이지만 예측 정확도는 상대적으로 낮다</li><li><strong>순열 변수 중요도</strong> — 특정 변수를 쓰지 않았을 때 성능이 얼마나 떨어지는지로 중요도를 파악</li><li><strong>부분의존도 plot(PDP)</strong> — 관심 변수 외 나머지는 평균으로 취급해, 관심 변수가 예측값에 미치는 영향을 확인</li></ul></div></details><details class="note-section" id="note-sec-2"><summary class="note-section-head"><span class="sec-no">02</span><span class="sec-title">주성분분석(PCA) 결과 해석</span></summary><div class="note-section-body"><p class="note-p">PCA는 2-1(차원축소)에서 배운 기법을 <strong>결과 읽는 관점</strong>으로 다시 보는 절이다. 주성분을 몇 개 남길지 정하는 기준이 핵심이다.</p><ul class="note-list"><li><strong>주성분분석의 성질</strong><ul class="note-sublist"><li>상관성이 높은 변수들을 선형결합해 새 변수를 만든다</li><li><strong>분산이 가장 큰 축</strong>이 첫 번째 주성분</li><li>두 번째 주성분은 첫 번째와 <strong>직교</strong>하며 그다음으로 분산이 큰 방향</li><li>보통 70~90%의 설명력을 갖는 개수로 결정한다</li></ul></li><li><strong>스크리플롯(Screeplot)</strong> — x축은 주성분 개수, y축은 분산 변화. <strong>기울기가 완만해지기 바로 전 단계</strong>의 개수를 고른다 (절대적 기준은 없고 연구자 판단)</li><li><strong>누적 기여율</strong> — 고유값을 내림차순으로 정렬한 뒤, 상위 n개 주성분이 설명하는 정보량의 비율</li></ul></div></details><details class="note-section" id="note-sec-3"><summary class="note-section-head"><span class="sec-no">03</span><span class="sec-title">비즈니스 기여도 평가</span></summary><div class="note-section-body"><p class="note-p">분석이 <strong>돈이 되었는지</strong>를 재는 지표들이다. 이름과 정의를 짝짓는 단순 암기 문제로 나온다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>지표</th><th>뜻</th></tr></thead><tbody><tr><td>ROI (투자 대비 효과)</td><td>투자로 얻는 순 효과 ÷ 총 비용</td></tr><tr><td>NPV (순현재가치)</td><td>편익의 현재가치 − 비용의 현재가치</td></tr><tr><td>IRR (내부수익률)</td><td>순현재가치를 <strong>0으로 만드는</strong> 할인율</td></tr><tr><td>TCO (총 소유 비용)</td><td>획득 비용뿐 아니라 교육·유지보수 등 제반비용을 모두 포함한 총 비용</td></tr><tr><td>PP (투자회수기간)</td><td>시작부터 누적 현금흐름이 흑자로 전환되는 시점까지의 기간</td></tr></tbody></table></div><ul class="note-list"><li><strong>비즈니스 기여도 평가 프로세스</strong> — 분석 목표 설정 → 성과지표(KPI) 선정 → 데이터 수집 및 분석 → 평가 결과 도출 및 피드백</li></ul></div></details><details class="note-section" id="note-sec-4"><summary class="note-section-head"><span class="sec-no">04</span><span class="sec-title">분석 결과 시각화</span></summary><div class="note-section-body"><p class="note-p">시각화는 <strong>무엇을 보여주려 하는가</strong>에 따라 다섯 갈래로 나뉜다. 어떤 차트가 어느 갈래인지 묻는 문제가 대부분이므로 분류를 통째로 외우는 것이 가장 효율적이다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>목적</th><th>차트</th></tr></thead><tbody><tr><td>시간 시각화</td><td>경사차트, 영역차트, 선 그래프, 계단식 그래프</td></tr><tr><td>공간 시각화</td><td>단계구분도(등치지역도), 카토그램, 카토그램 히트맵, 버블 플롯맵, 등치선도</td></tr><tr><td>관계 시각화</td><td>산점도, 버블차트, 히트맵, 산점도 행렬</td></tr><tr><td>분포 시각화</td><td>원형 차트, 모자이크 차트, 트리맵</td></tr><tr><td>비교 시각화</td><td>버터플라이 차트, 스타차트(레이더), 체르노프 페이스, 평행좌표 그래프</td></tr></tbody></table></div><div class="note-table-wrap"><table class="note-table"><thead><tr><th>차트</th><th>표현 방식</th></tr></thead><tbody><tr><td>경사차트</td><td>두 지점의 변화를 선으로 연결</td></tr><tr><td>영역차트</td><td>누적 변화를 색으로 칠함</td></tr><tr><td>단계구분도</td><td>영역별 색 채도로 값을 계급화</td></tr><tr><td>카토그램</td><td>값을 강조하려고 지역 <strong>면적 자체를 왜곡</strong></td></tr><tr><td>카토그램 히트맵</td><td>같은 면적의 배경에 색 채도로 값을 구분</td></tr><tr><td>버블 플롯맵</td><td>지도 위 버블 크기로 값을 표현</td></tr><tr><td>등치선도</td><td>같은 값을 갖는 지점을 선으로 연결</td></tr><tr><td>버블차트</td><td>3개 변수를 쓰며 마지막 변수를 <strong>원의 크기</strong>로 표현</td></tr><tr><td>산점도 행렬</td><td>모든 수치형 변수 쌍의 산점도를 나열</td></tr><tr><td>스타차트 (레이더)</td><td>3개 이상 변수의 균형·경향을 직관적으로 비교</td></tr><tr><td>체르노프 페이스</td><td>사람 얼굴 형태로 변수 값을 표현</td></tr><tr><td>평행좌표 그래프</td><td>다차원 데이터를 y축에 평행한 여러 축으로 표현</td></tr></tbody></table></div><div class="note-table-wrap"><table class="note-table"><thead><tr><th>차트</th><th>한계</th></tr></thead><tbody><tr><td>원형 차트</td><td>범주가 많아지면 해석이 어려움</td></tr><tr><td>모자이크 차트 / 트리맵</td><td>음수 표현이 어렵고, 이웃하지 않은 사각형끼리 비교가 어려움</td></tr><tr><td>버블차트</td><td>겹치면 이해가 어렵고 시각적 왜곡이 생길 수 있음</td></tr></tbody></table></div><ul class="note-list"><li><strong>인포그래픽</strong> — 정보(Information) + 시각적 형상(Graphic). <strong>원 데이터를 취급하지 않으며</strong>, 일반인에게 설득형 메시지를 전달하는 것이 목적</li><li><strong>인포그래픽 유형</strong> — 지도형, 도표형, 타임라인형, 스토리텔링형, 만화형, 비교분석형, 컨셉맵</li><li><strong>인포그래픽 원리</strong> — 단순성, 명확성, 중요성, 일관성, 가독성, 효과성, 대상 독자<ul class="note-sublist"><li><strong>오컴의 면도날</strong> — 복잡한 설명보다 단순한 설명을 선호한다</li></ul></li></ul><div class="note-tip"><span class="tip-label">주의</span><span class="tip-text">인포그래픽은 분석 결과를 <strong>전달</strong>하는 수단이라 원 데이터를 다루지 않는다. 이 점이 일반 데이터 시각화와의 차이다.</span></div></div></details><details class="note-section" id="note-sec-5"><summary class="note-section-head"><span class="sec-no">05</span><span class="sec-title">분석 결과 활용</span></summary><div class="note-section-body"><p class="note-p">만든 모형을 실제로 <strong>돌리고 관리하는</strong> 마지막 단계다. 모형은 시간이 지나면 성능이 떨어진다는 전제 아래 모니터링과 리모델링이 붙는다.</p><ul class="note-list"><li><strong>분석모형 전개</strong> — 분석 결과를 확장·적용하는 단계. 운영 시스템 구성, 개발 도구·언어, 운영 요건에 따라 적용 방식이 달라진다</li><li><strong>분석결과 활용 시나리오 개발</strong> — 인사이트 발굴 및 확장, 의사결정 방법 선택, 차트·시각화 도구 선택</li><li><strong>분석모형 모니터링</strong> — 성능은 지속되지 않으므로 모니터링 주기와 측정 항목을 정해 개선 시점을 파악하고, 최신 데이터로 주기적으로 재학습한다</li><li><strong>분석모형 리모델링</strong> — 새로운 데이터·변수·알고리즘을 반영. 기존 모형 분석 → 데이터 수집·전처리 → 모형 구축 → 최종 모형 선정 및 반영 (기존 모형과 비교)</li></ul><div class="note-tip"><span class="tip-label">암기</span><span class="tip-text">배포로 끝이 아니다 — <strong>전개 → 모니터링 → 리모델링</strong>이 돌아가는 순환이 4과목의 마지막 그림이다.</span></div></div></details></div>
+    <div class="note-footer"><div class="note-next-step"><span class="next-label">이어서 학습하기</span><div class="next-actions"><a class="btn btn-primary" href="/pages/study.html?set=4-2">플래시카드 학습</a><a class="btn" href="/pages/quiz.html?set=4-2">예상문제 풀기</a></div></div><div class="note-adjacent"><a class="btn" href="/pages/note/4-1">← 과목4-1. 분석 모형 평가 및 개선</a></div></div>
+  </div>
+  <footer class="site-footer">
+    <a href="/pages/about.html">사이트 소개</a>
+    <a href="/pages/privacy.html">개인정보처리방침</a>
+    <a href="/pages/contact.html">문의하기</a>
+  </footer>
+</div>
+<script type="module" src="/js/note.js"></script>
+<script type="module" src="/js/menu.js"></script>
+</body>
+</html>

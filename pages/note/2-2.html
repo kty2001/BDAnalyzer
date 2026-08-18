@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>과목2-2. 데이터 탐색 정리 노트 - 빅데이터분석기사</title>
+<meta name="description" content="과목2-2. 데이터 탐색 정리 노트. EDA와 상관분석 · 기초 통계량 · 시공간·다변량·비정형 데이터 탐색 등 3개 섹션의 핵심 개념을 표와 흐름으로 정리했습니다." />
+<link rel="canonical" href="https://bdanalyzer.tyoujungzz.workers.dev/pages/note/2-2" />
+<meta name="theme-color" content="#3457d5" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="과목2-2. 데이터 탐색 정리 노트 - 빅데이터분석기사" />
+<meta property="og:description" content="과목2-2. 데이터 탐색 정리 노트. EDA와 상관분석 · 기초 통계량 · 시공간·다변량·비정형 데이터 탐색 등 3개 섹션의 핵심 개념을 표와 흐름으로 정리했습니다." />
+<meta property="og:url" content="https://bdanalyzer.tyoujungzz.workers.dev/pages/note/2-2" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="stylesheet" href="/css/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "과목2-2. 데이터 탐색 정리 노트",
+  "description": "과목2-2. 데이터 탐색 정리 노트. EDA와 상관분석 · 기초 통계량 · 시공간·다변량·비정형 데이터 탐색 등 3개 섹션의 핵심 개념을 표와 흐름으로 정리했습니다.",
+  "inLanguage": "ko",
+  "url": "https://bdanalyzer.tyoujungzz.workers.dev/pages/note/2-2",
+  "articleSection": "빅데이터 탐색",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://bdanalyzer.tyoujungzz.workers.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "정리 노트",
+      "item": "https://bdanalyzer.tyoujungzz.workers.dev/pages/notes"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "과목2-2. 데이터 탐색",
+      "item": "https://bdanalyzer.tyoujungzz.workers.dev/pages/note/2-2"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <h1 id="page-title">과목2-2. 데이터 탐색 · 정리 노트</h1>
+    <a class="btn back-link" href="/">홈으로</a>
+  </div>
+  <div id="note-app">
+    <nav class="note-crumb"><a href="/">홈</a> › <a href="/pages/notes">정리 노트</a></nav>
+    <div class="note-meta">빅데이터 탐색</div>
+    <details class="note-toc"><summary>목차 <span class="toc-count">3개 섹션</span></summary><ol class="toc-list"><li><a href="#note-sec-1"><span class="toc-no">01</span>EDA와 상관분석</a></li><li><a href="#note-sec-2"><span class="toc-no">02</span>기초 통계량</a></li><li><a href="#note-sec-3"><span class="toc-no">03</span>시공간·다변량·비정형 데이터 탐색</a></li></ol></details>
+    <div class="note-controls">
+      <button type="button" class="btn btn-small" id="toggle-all">모두 펼치기</button>
+    </div>
+    <div class="note-sections"><details class="note-section" id="note-sec-1"><summary class="note-section-head"><span class="sec-no">01</span><span class="sec-title">EDA와 상관분석</span></summary><div class="note-section-body"><p class="note-p">전처리를 마쳤으면 이제 <strong>데이터를 들여다볼 차례</strong>다. EDA는 모델을 만들기 전에 통계와 그림으로 데이터의 성질을 파악하는 과정이고, 그중 가장 자주 쓰는 도구가 상관분석이다.</p><ul class="note-list"><li><strong>EDA(탐색적 자료분석)</strong> — 데이터의 의미를 찾기 위해 통계·시각화로 파악하는 과정</li><li><strong>EDA의 4가지 주제</strong><ul class="note-sublist"><li><strong>저항성의 강조</strong> — 자료의 변동에 민감하지 않을 것</li><li><strong>잔차 계산</strong> — 주경향에서 벗어난 정도를 확인</li><li><strong>자료변수의 재표현</strong> — 적당한 척도로 변환</li><li><strong>그래프를 통한 현시성</strong> — 시각화로 효율적으로 파악</li></ul></li></ul><div class="note-tip"><span class="tip-label">암기</span><span class="tip-text">EDA 4주제 = 흔들려도 끄떡없고(저항성) 벗어난 정도 살피고(잔차) 다시 표현해서(재표현) 한눈에 보이게(현시성)</span></div><p class="note-p">상관분석은 <strong>몇 개 변수를 보느냐</strong>와 <strong>어떤 척도를 쓰느냐</strong> 두 축으로 갈린다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>구분</th><th>대상</th></tr></thead><tbody><tr><td>단순상관분석</td><td>두 변수의 관계 강도</td></tr><tr><td>다중상관분석</td><td>3개 이상 변수 간 관계</td></tr><tr><td>편상관관계분석</td><td>제3의 변수를 통제한 상태에서 두 변수의 관계</td></tr></tbody></table></div><div class="note-table-wrap"><table class="note-table"><thead><tr><th>구분</th><th>피어슨</th><th>스피어만</th></tr></thead><tbody><tr><td>척도</td><td>양적 척도 (연속형)</td><td>서열 척도 (순서형)</td></tr><tr><td>측정 대상</td><td>선형관계의 크기</td><td>선형뿐 아니라 비선형 관계도 표현 가능</td></tr><tr><td>특징</td><td>값이 정규성을 가정</td><td>선형관계가 아니어도 +1 / −1이 나올 수 있음</td></tr></tbody></table></div><div class="note-tip"><span class="tip-label">주의</span><span class="tip-text">상관계수 값만으로는 관계의 <strong>정도</strong>만 알 수 있다. 그 관계가 통계적으로 의미 있는지(유의성)는 별도의 검정으로 확인해야 한다.</span></div></div></details><details class="note-section" id="note-sec-2"><summary class="note-section-head"><span class="sec-no">02</span><span class="sec-title">기초 통계량</span></summary><div class="note-section-body"><p class="note-p">기술통계는 <strong>가운데가 어디인가(중심경향성)</strong>와 <strong>얼마나 퍼져 있는가(산포도)</strong> 두 갈래다. 그 뒤에 두 변수의 관계(공분산·상관계수)와 분포 모양(왜도·첨도)이 붙는다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>통계량</th><th>뜻</th></tr></thead><tbody><tr><td>산술평균</td><td>모든 값의 합 ÷ 개수</td></tr><tr><td>기하평균</td><td>모든 값의 곱의 n제곱근 (비율적 증가율에 사용)</td></tr><tr><td>조화평균</td><td>역수의 산술평균의 역수 (속력 등 비율 계산에 사용)</td></tr><tr><td>중앙값</td><td>순서대로 놓았을 때 가운데 값</td></tr><tr><td>최빈값</td><td>가장 자주 나타나는 값</td></tr></tbody></table></div><div class="note-table-wrap"><table class="note-table"><thead><tr><th>통계량</th><th>뜻</th><th>특징</th></tr></thead><tbody><tr><td>범위</td><td>최댓값 − 최솟값</td><td>이상치에 민감</td></tr><tr><td>분산</td><td>편차 제곱의 평균</td><td>단위가 제곱이 됨</td></tr><tr><td>표준편차</td><td>분산의 제곱근</td><td>원래 단위와 같아 해석이 쉬움</td></tr><tr><td>사분위수 범위(IQR)</td><td>25% ~ 75% 구간의 폭</td><td>이상값 판단에 사용</td></tr><tr><td>변동계수(CV)</td><td>표준편차 ÷ 평균의 백분율</td><td>단위가 다른 변수 간 산포 비교에 유용</td></tr></tbody></table></div><div class="note-table-wrap"><table class="note-table"><thead><tr><th>구분</th><th>공분산</th><th>상관계수</th></tr></thead><tbody><tr><td>범위</td><td>최소·최대가 없음</td><td>−1 ~ 1</td></tr><tr><td>해석</td><td>부호로 방향만 판단 (0은 무상관)</td><td>방향과 강도를 함께 판단</td></tr><tr><td>한계</td><td>단위에 좌우돼 강약 비교 불가</td><td>공분산을 표준화해 이 한계를 해결</td></tr></tbody></table></div><div class="note-tip"><span class="tip-label">주의</span><span class="tip-text">두 변수가 독립이면 공분산은 0이다. 그러나 <strong>공분산이 0이라고 해서 독립인 것은 아니다</strong> (비선형 관계일 수 있다). 이 방향성을 뒤집은 선택지가 자주 나온다.</span></div><p class="note-p">분포의 모양을 재는 두 지표는 기준값과 대소관계를 정확히 외워야 한다.</p><ul class="note-list"><li><strong>첨도</strong> — 분포가 얼마나 뾰족한지. <strong>첨도 = 3이 정규분포</strong> (3을 빼서 0을 기준으로 삼기도 한다). 값이 클수록 뾰족하다</li><li><strong>왜도</strong> — 분포의 비대칭 정도. 0이면 대칭</li></ul><div class="note-table-wrap"><table class="note-table"><thead><tr><th>왜도</th><th>꼬리 방향</th><th>대소 관계</th></tr></thead><tbody><tr><td>왜도 &lt; 0 (음의 왜도)</td><td>왼쪽으로 긴 꼬리</td><td>최빈값 &gt; 중앙값 &gt; 평균값</td></tr><tr><td>왜도 = 0</td><td>대칭</td><td>최빈값 = 중앙값 = 평균값</td></tr><tr><td>왜도 &gt; 0 (양의 왜도)</td><td>오른쪽으로 긴 꼬리</td><td>최빈값 &lt; 중앙값 &lt; 평균값</td></tr></tbody></table></div><div class="note-tip"><span class="tip-label">암기</span><span class="tip-text"><strong>평균값이 꼬리를 따라간다.</strong> 꼬리가 오른쪽으로 늘어지면 평균이 오른쪽으로 끌려가 가장 커진다.</span></div></div></details><details class="note-section" id="note-sec-3"><summary class="note-section-head"><span class="sec-no">03</span><span class="sec-title">시공간·다변량·비정형 데이터 탐색</span></summary><div class="note-section-body"><p class="note-p">일반적인 표 형태가 아닌 데이터를 탐색하는 방법이다. 지도 시각화 세 종류와 자연어 전처리 다섯 단계가 출제의 중심이다.</p><ul class="note-list"><li><strong>시공간 데이터</strong> — 위치 값과 시간 값을 함께 갖는 데이터. 언제 어디서 무슨 일이 있었는지를 동시에 따질 수 있어, 시간에 따른 이동·변화 예측이나 지도 위 격자 단위 집계에 쓰인다</li></ul><div class="note-table-wrap"><table class="note-table"><thead><tr><th>지도</th><th>표현 방식</th></tr></thead><tbody><tr><td>코로플레스 지도 (등치지역도)</td><td>수치에 따라 색상 스케일로 영역을 색칠</td></tr><tr><td>카토그램 (변량비례도)</td><td>값의 크기에 따라 지도 면적 자체를 왜곡</td></tr><tr><td>버블 플롯맵</td><td>위도·경도 좌표에 버블(원) 크기로 값을 표시</td></tr></tbody></table></div><ul class="note-list"><li><strong>다변량 데이터 탐색 목표</strong> — 변수 간 관계 파악, 패턴 분석, 이상치 탐지, 데이터 요약</li><li><strong>다변량 데이터 탐색 방법</strong> — 상관관계분석, PCA, 다차원척도법(MDS), 다중선형회귀, 군집분석</li></ul><p class="note-p">자연어 전처리는 <strong>자르고 → 버리고 → 통일하고 → 원형으로</strong> 순서로 이해하면 이름이 붙는다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>단계</th><th>하는 일</th></tr></thead><tbody><tr><td>토큰화 (Tokenization)</td><td>의미 있는 말뭉치 단위로 문자를 나눔</td></tr><tr><td>불용어 처리 (Stop Words)</td><td>조사·접속사처럼 의미 없는 정보를 제거</td></tr><tr><td>정규화</td><td>같은 의미인데 표현이 다른 단어를 하나로 통합</td></tr><tr><td>어간추출 (Stemming)</td><td>접사를 제거해 기본 형태를 찾음</td></tr><tr><td>표제어 추출 (Lemmatization)</td><td>사전에 기반해 단어를 원형으로 변환</td></tr></tbody></table></div><div class="note-tip"><span class="tip-label">비교</span><span class="tip-text">어간추출은 규칙으로 <strong>잘라내는</strong> 것이고, 표제어 추출은 사전을 보고 <strong>원형을 찾는</strong> 것이다. 한국어는 띄어쓰기가 일정하지 않고 형태소 단위로 분리해야 해서 토큰화가 특히 어렵다.</span></div></div></details></div>
+    <div class="note-footer"><div class="note-next-step"><span class="next-label">이어서 학습하기</span><div class="next-actions"><a class="btn btn-primary" href="/pages/study.html?set=2-2">플래시카드 학습</a><a class="btn" href="/pages/quiz.html?set=2-2">예상문제 풀기</a></div></div><div class="note-adjacent"><a class="btn" href="/pages/note/2-1">← 과목2-1. 데이터 전처리</a><a class="btn" href="/pages/note/2-3">과목2-3. 통계 기법 이해 →</a></div></div>
+  </div>
+  <footer class="site-footer">
+    <a href="/pages/about.html">사이트 소개</a>
+    <a href="/pages/privacy.html">개인정보처리방침</a>
+    <a href="/pages/contact.html">문의하기</a>
+  </footer>
+</div>
+<script type="module" src="/js/note.js"></script>
+<script type="module" src="/js/menu.js"></script>
+</body>
+</html>

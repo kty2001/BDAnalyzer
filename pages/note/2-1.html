@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>과목2-1. 데이터 전처리 정리 노트 - 빅데이터분석기사</title>
+<meta name="description" content="과목2-1. 데이터 전처리 정리 노트. 데이터 종류와 정제 · 결측값 처리 · 이상값 처리 · 변수 선택과 차원축소 등 6개 섹션의 핵심 개념을 표와 흐름으로 정리했습니다." />
+<link rel="canonical" href="https://bdanalyzer.tyoujungzz.workers.dev/pages/note/2-1" />
+<meta name="theme-color" content="#3457d5" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="과목2-1. 데이터 전처리 정리 노트 - 빅데이터분석기사" />
+<meta property="og:description" content="과목2-1. 데이터 전처리 정리 노트. 데이터 종류와 정제 · 결측값 처리 · 이상값 처리 · 변수 선택과 차원축소 등 6개 섹션의 핵심 개념을 표와 흐름으로 정리했습니다." />
+<meta property="og:url" content="https://bdanalyzer.tyoujungzz.workers.dev/pages/note/2-1" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="stylesheet" href="/css/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "과목2-1. 데이터 전처리 정리 노트",
+  "description": "과목2-1. 데이터 전처리 정리 노트. 데이터 종류와 정제 · 결측값 처리 · 이상값 처리 · 변수 선택과 차원축소 등 6개 섹션의 핵심 개념을 표와 흐름으로 정리했습니다.",
+  "inLanguage": "ko",
+  "url": "https://bdanalyzer.tyoujungzz.workers.dev/pages/note/2-1",
+  "articleSection": "빅데이터 탐색",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://bdanalyzer.tyoujungzz.workers.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "정리 노트",
+      "item": "https://bdanalyzer.tyoujungzz.workers.dev/pages/notes"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "과목2-1. 데이터 전처리",
+      "item": "https://bdanalyzer.tyoujungzz.workers.dev/pages/note/2-1"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <h1 id="page-title">과목2-1. 데이터 전처리 · 정리 노트</h1>
+    <a class="btn back-link" href="/">홈으로</a>
+  </div>
+  <div id="note-app">
+    <nav class="note-crumb"><a href="/">홈</a> › <a href="/pages/notes">정리 노트</a></nav>
+    <div class="note-meta">빅데이터 탐색</div>
+    <details class="note-toc"><summary>목차 <span class="toc-count">6개 섹션</span></summary><ol class="toc-list"><li><a href="#note-sec-1"><span class="toc-no">01</span>데이터 종류와 정제</a></li><li><a href="#note-sec-2"><span class="toc-no">02</span>결측값 처리</a></li><li><a href="#note-sec-3"><span class="toc-no">03</span>이상값 처리</a></li><li><a href="#note-sec-4"><span class="toc-no">04</span>변수 선택과 차원축소</a></li><li><a href="#note-sec-5"><span class="toc-no">05</span>파생변수와 변수 변환</a></li><li><a href="#note-sec-6"><span class="toc-no">06</span>불균형 데이터 처리</a></li></ol></details>
+    <div class="note-controls">
+      <button type="button" class="btn btn-small" id="toggle-all">모두 펼치기</button>
+    </div>
+    <div class="note-sections"><details class="note-section" id="note-sec-1"><summary class="note-section-head"><span class="sec-no">01</span><span class="sec-title">데이터 종류와 정제</span></summary><div class="note-section-body"><p class="note-p">2과목은 <strong>모은 데이터를 분석 가능한 상태로 만드는 일</strong>부터 시작한다. 그 전에 데이터를 어떤 척도로 재고 있는지 구분해야 하는데, 척도 종류는 이후 통계 기법(2-3)과 시각화(4-2)에서 "이 척도엔 이 기법"으로 계속 되돌아온다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>구분</th><th>척도</th><th>의미</th><th>예시</th><th>가능한 연산</th></tr></thead><tbody><tr><td>질적 척도</td><td>명목척도</td><td>이름으로 구분만 함</td><td>대학교, 성별</td><td>같다/다르다</td></tr><tr><td>질적 척도</td><td>순서척도</td><td>순서가 있음</td><td>학년, 순위</td><td>크기 비교</td></tr><tr><td>양적 척도</td><td>등간척도</td><td>간격이 일정하나 절대 0이 없음</td><td>온도, 지수</td><td>덧셈·뺄셈</td></tr><tr><td>양적 척도</td><td>비율척도</td><td>절대 0이 존재</td><td>무게, 나이</td><td>사칙연산 전부</td></tr></tbody></table></div><div class="note-tip"><span class="tip-label">주의</span><span class="tip-text">등간척도와 비율척도의 갈림길은 <strong>절대 0의 유무</strong>다. 섭씨 0도는 "온도가 없음"이 아니므로 등간척도이고, 무게 0kg은 진짜 없음이라 비율척도다.</span></div><ul class="note-list"><li><strong>관측 기준 구분</strong><ul class="note-sublist"><li><strong>단변량 데이터</strong> — 특성 1개</li><li><strong>다변량 데이터</strong> — 특성 2개 이상</li><li><strong>시계열 데이터</strong> — 시간 순서로 관측 (= 종단면적 데이터)</li></ul></li></ul><div class="note-table-wrap"><table class="note-table"><thead><tr><th>구분</th><th>측정 시점</th></tr></thead><tbody><tr><td>횡단면적 데이터</td><td>한 시점에 여러 대상을 측정</td></tr><tr><td>종단면적 데이터</td><td>한 대상을 여러 시점에 걸쳐 측정</td></tr><tr><td>패널 데이터</td><td>종단면 + 횡단면 결합 (여러 대상을 여러 시점에)</td></tr></tbody></table></div><ul class="note-list"><li><strong>데이터 정제 기법</strong><ul class="note-sublist"><li><strong>집계</strong> — 합계·평균·분산 등으로 요약</li><li><strong>일반화</strong> — 일반적인 특성을 추출</li><li><strong>정규화</strong> — 정해진 구간으로 조정해 상대적 차이를 제거</li><li><strong>스무딩(평활화)</strong> — 노이즈를 제거해 추세를 부드럽게</li></ul></li></ul></div></details><details class="note-section" id="note-sec-2"><summary class="note-section-head"><span class="sec-no">02</span><span class="sec-title">결측값 처리</span></summary><div class="note-section-body"><p class="note-p">결측값은 <strong>왜 비었는가(유형)</strong>를 먼저 판단하고, 그다음 <strong>어떻게 채울까(대치법)</strong>로 넘어간다. 세 유형은 "다른 변수와 관련 있나 / 결과값 자체와 관련 있나" 두 질문으로 갈린다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>유형</th><th>다른 변수와 관련</th><th>결측된 값 자체와 관련</th><th>예시</th></tr></thead><tbody><tr><td>MCAR (완전 무작위 결측)</td><td>없음</td><td>없음</td><td>입력 실수, 전산 오류</td></tr><tr><td>MAR (무작위 결측)</td><td>있음</td><td>없음</td><td>특정 정치성향 유권자의 응답률이 낮지만 득표율과는 무관</td></tr><tr><td>MNAR (비무작위 결측)</td><td>—</td><td>있음</td><td>소득이 낮은 응답자일수록 소득 문항에 답하지 않음</td></tr></tbody></table></div><div class="note-tip"><span class="tip-label">암기</span><span class="tip-text">완전 무작위는 아무 상관 없음, 무작위는 <strong>다른 변수</strong>와만 상관, 비무작위는 <strong>결측된 값 자신</strong>과 상관.</span></div><ul class="note-list"><li><strong>완전분석법</strong> — 결측값을 가진 데이터를 통째로 삭제</li><li><strong>평균 대치법</strong><ul class="note-sublist"><li><strong>비조건부</strong> — 단순 평균으로 대치</li><li><strong>조건부</strong> — 회귀분석 결과로 대치</li></ul></li><li><strong>단순 확률 대치법</strong> — 확률적으로 골라 대치<ul class="note-sublist"><li><strong>Hot-Deck</strong> — 현재 데이터셋 안에서 비슷한 성향의 값으로 대체</li><li><strong>Cold-Deck</strong> — 유사한 외부 출처의 값으로 대체</li><li><strong>Nearest Neighbor</strong> — 가장 가까운 응답으로 대체</li></ul></li><li><strong>다중 대치법</strong> — 대치 → 분석 → 결합을 여러 번 반복해 종합. <strong>분산 과소추정 문제</strong>를 해결할 수 있다</li></ul></div></details><details class="note-section" id="note-sec-3"><summary class="note-section-head"><span class="sec-no">03</span><span class="sec-title">이상값 처리</span></summary><div class="note-section-body"><p class="note-p">이상값 탐지는 <strong>무엇을 기준으로 "멀다"고 판단하느냐</strong>로 나뉜다. 통계량 기반(ESD·IQR·Z-Score)과 밀도·구조 기반(DBScan·LOF·iForest)으로 묶어 두면 이름만 보고 고를 수 있다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>기법</th><th>판단 기준</th></tr></thead><tbody><tr><td>ESD</td><td>평균에서 표준편차의 3배를 벗어나면 이상값</td></tr><tr><td>사분위수(IQR)</td><td>Q1 − 1.5×IQR보다 작거나 Q3 + 1.5×IQR보다 크면 이상값</td></tr><tr><td>Z-Score</td><td>평균 0·표준편차 1로 정규화한 뒤 임계값을 넘으면 이상값</td></tr><tr><td>DBScan</td><td>밀도가 낮은 부분을 이상값으로 판단</td></tr><tr><td>LOF</td><td>관측치 주변 밀도와 이웃의 밀도를 상대 비교해 검출</td></tr><tr><td>iForest</td><td>의사결정나무로 관측치를 고립시키며, 적은 분할로 고립되면 이상값 (거리·밀도에 의존하지 않음)</td></tr></tbody></table></div><ul class="note-list"><li><strong>이상값 처리 방법</strong><ul class="note-sublist"><li><strong>삭제</strong> — 간단하지만 데이터를 반영하지 못해, 극단값 조정이 나을 때가 많다</li><li><strong>대체</strong> — 상한/하한값 또는 평균·중위수로 대체</li><li><strong>변환</strong> — 로그를 취해 극단값의 영향을 줄임</li></ul></li></ul></div></details><details class="note-section" id="note-sec-4"><summary class="note-section-head"><span class="sec-no">04</span><span class="sec-title">변수 선택과 차원축소</span></summary><div class="note-section-body"><p class="note-p">변수가 많으면 좋을 것 같지만 실제로는 <strong>차원의 저주</strong>에 걸린다. 그래서 쓸 변수를 고르거나(변수 선택) 축을 새로 만들어 줄인다(차원 축소). 둘은 목적은 같지만 원래 변수를 남기느냐 아니냐가 다르다.</p><ul class="note-list"><li><strong>차원의 저주</strong> — 차원이 늘어날수록 데이터가 희박해져 알고리즘 성능이 떨어지는 현상</li><li><strong>차원 축소의 효과</strong> — 차원의 저주 해소, 시각화 가능, 노이즈 제거, 데이터 압축, 성능 향상, 특징 추출, 계산비용 절감</li></ul><div class="note-table-wrap"><table class="note-table"><thead><tr><th>방법</th><th>선택 기준</th><th>대표 기법</th></tr></thead><tbody><tr><td>필터(Filter)</td><td>통계적 측정치로 미리 거름</td><td>상관계수, 카이제곱검정, F검정, 상호정보량</td></tr><tr><td>래퍼(Wrapper)</td><td>모델 성능을 보고 고름</td><td>전진선택법, 후진제거법, 단계적선택법</td></tr><tr><td>임베디드(Embedded)</td><td>모델이 학습하면서 스스로 고름</td><td>Lasso 규제, Ridge 규제</td></tr></tbody></table></div><div class="note-tip"><span class="tip-label">비교</span><span class="tip-text">필터는 "모델 돌리기 전에", 래퍼는 "모델을 돌려 보고", 임베디드는 "모델을 돌리는 중에" 변수를 고른다.</span></div><div class="note-table-wrap"><table class="note-table"><thead><tr><th>기법</th><th>축을 고르는 기준</th></tr></thead><tbody><tr><td>주성분분석(PCA)</td><td>분산이 최대가 되는 방향</td></tr><tr><td>LDA</td><td>분류에서 클래스 간 분산이 최대가 되는 방향</td></tr><tr><td>ICA</td><td>서로 독립적인 성분</td></tr><tr><td>SVD</td><td>m×n 비정방행렬을 U·Σ·V로 분해 (U는 m×m 직교, Σ는 m×n 대각, V는 n×n 직교)</td></tr><tr><td>요인분석</td><td>관측 변수들 뒤에 있는 몇 개의 잠재 요인 (심리학·사회과학)</td></tr><tr><td>MDS</td><td>데이터 간 거리를 그대로 살림 (Stress 함수 최소화)</td></tr><tr><td>t-SNE</td><td>고차원의 거리 관계를 확률적으로 보존 (이미지·텍스트 시각화)</td></tr><tr><td>UMAP</td><td>t-SNE와 유사한 비선형 축소, 대규모 데이터에 빠름</td></tr><tr><td>AutoEncoder</td><td>신경망으로 압축했다 복원하며 학습</td></tr></tbody></table></div><div class="note-tip"><span class="tip-label">주의</span><span class="tip-text">PCA는 <strong>분산 최대화</strong>, LDA는 <strong>클래스 구분 최대화</strong>다. PCA는 정답(label)을 안 쓰고 LDA는 쓴다.</span></div></div></details><details class="note-section" id="note-sec-5"><summary class="note-section-head"><span class="sec-no">05</span><span class="sec-title">파생변수와 변수 변환</span></summary><div class="note-section-body"><p class="note-p">가지고 있는 변수를 <strong>가공해 새 변수를 만드는 일</strong>이다. 요약변수와 파생변수는 이름이 비슷해 서로 바꿔 놓는 문제가 잘 나온다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>구분</th><th>뜻</th><th>성질</th><th>예시</th></tr></thead><tbody><tr><td>요약변수</td><td>수집된 정보를 종합</td><td>재활용성이 높음</td><td>1개월간 수입</td></tr><tr><td>파생변수</td><td>분석자가 의미를 부여</td><td>논리적 타당성이 필요</td><td>고객구매등급</td></tr></tbody></table></div><ul class="note-list"><li><strong>파생변수 생성 방법</strong> — 특징추출, 결합, 부가정보 결합, 수학적 변환, 교호작용 반영</li><li><strong>교호작용</strong> — 두 개 이상의 변수가 서로 상호작용해 특정 변수에 영향을 미치는 경우</li></ul><div class="note-table-wrap"><table class="note-table"><thead><tr><th>변환</th><th>결과</th><th>쓰는 때</th></tr></thead><tbody><tr><td>표준화 (Z-Score)</td><td>평균 0, 표준편차 1</td><td>단위가 다른 변수를 같은 기준으로</td></tr><tr><td>정규화 (Min-Max)</td><td>0 ~ 1 사이</td><td>값의 범위를 맞출 때</td></tr><tr><td>로그 변환</td><td>큰 값의 영향을 줄임</td><td>데이터가 한쪽(좌측)으로 치우쳤을 때</td></tr><tr><td>Box-Cox 변환</td><td>정규분포에 가깝게</td><td>양수 데이터의 비대칭 분포일 때</td></tr></tbody></table></div><p class="note-p">범주형 변수를 숫자로 바꾸는 인코딩은 <strong>각 방식의 부작용</strong>이 출제 포인트다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>인코딩</th><th>방식</th><th>문제점</th></tr></thead><tbody><tr><td>레이블 인코딩</td><td>정수로 변환 (오렌지·바나나·포도 → 0·1·2)</td><td>없던 <strong>서열</strong>이 생김</td></tr><tr><td>원-핫 인코딩</td><td>해당 값의 컬럼만 1, 나머지 0</td><td>메모리를 많이 씀 (대신 범주 간 독립)</td></tr><tr><td>타깃 인코딩</td><td>타깃 변수의 평균값으로 변환</td><td>타깃 정보가 새어 들어갈 수 있음</td></tr></tbody></table></div></div></details><details class="note-section" id="note-sec-6"><summary class="note-section-head"><span class="sec-no">06</span><span class="sec-title">불균형 데이터 처리</span></summary><div class="note-section-body"><p class="note-p">한쪽 클래스가 지나치게 많으면 모델이 <strong>다수 쪽만 찍어도 정확도가 높게 나온다</strong>. 그래서 수를 맞추거나 가중치를 주는데, 두 표집 방식은 각각 잃는 것이 다르다.</p><div class="note-table-wrap"><table class="note-table"><thead><tr><th>방법</th><th>방식</th><th>부작용</th></tr></thead><tbody><tr><td>과소표집 (Under-Sampling)</td><td>다수 데이터 중 일부만 선택 (랜덤·계통·집락·층화추출법)</td><td>중요한 정상 데이터를 잃을 수 있음</td></tr><tr><td>과대표집 (Over-Sampling)</td><td>소수 데이터를 복사하거나 유사 데이터를 생성 (SMOTE, ADASYN, ROS)</td><td>과적합이 생길 수 있음</td></tr><tr><td>가중치 균형</td><td>불균형 데이터에 가중치를 부여</td><td>데이터 수 자체는 그대로</td></tr></tbody></table></div><ul class="note-list"><li><strong>SMOTE</strong> — 소수 클래스 데이터와 가까운 k개를 찾아, 그 주변 값을 기준으로 새 데이터를 만들어 내는 과대표집 기법</li></ul><div class="note-tip"><span class="tip-label">암기</span><span class="tip-text">과소표집은 <strong>버려서</strong> 맞추고(정보 손실), 과대표집은 <strong>불려서</strong> 맞춘다(과적합).</span></div></div></details></div>
+    <div class="note-footer"><div class="note-next-step"><span class="next-label">이어서 학습하기</span><div class="next-actions"><a class="btn btn-primary" href="/pages/study.html?set=2-1">플래시카드 학습</a><a class="btn" href="/pages/quiz.html?set=2-1">예상문제 풀기</a></div></div><div class="note-adjacent"><a class="btn" href="/pages/note/1-3">← 과목1-3. 데이터 수집 및 저장 계획</a><a class="btn" href="/pages/note/2-2">과목2-2. 데이터 탐색 →</a></div></div>
+  </div>
+  <footer class="site-footer">
+    <a href="/pages/about.html">사이트 소개</a>
+    <a href="/pages/privacy.html">개인정보처리방침</a>
+    <a href="/pages/contact.html">문의하기</a>
+  </footer>
+</div>
+<script type="module" src="/js/note.js"></script>
+<script type="module" src="/js/menu.js"></script>
+</body>
+</html>

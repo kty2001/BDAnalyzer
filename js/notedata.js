@@ -26,13 +26,3 @@ export function getNote(data, setId) {
   if (!data) return null;
   return data.notes.find((n) => n.id === setId) || null;
 }
-
-/** 노트 목록에서의 앞뒤 단원 (원자료에 쓰인 순서 = 과목/단원 순서). */
-export function getAdjacentNotes(data, setId) {
-  const index = data.notes.findIndex((n) => n.id === setId);
-  if (index < 0) return { prev: null, next: null };
-  return {
-    prev: data.notes[index - 1] || null,
-    next: data.notes[index + 1] || null,
-  };
-}

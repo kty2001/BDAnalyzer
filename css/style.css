@@ -892,6 +892,151 @@ a:hover {
   margin: 0;
 }
 
+/* ── 색인용 정적 콘텐츠 (홈 소개·FAQ / 노트 허브 / 정책 문서) ─────────── */
+
+.site-intro {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin: 0 0 14px;
+}
+
+.notes-cta {
+  margin-bottom: 16px;
+}
+
+.notes-cta .btn {
+  display: block;
+  width: 100%;
+}
+
+.site-faq {
+  margin-top: 28px;
+}
+
+.site-faq h2 {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin: 0 0 8px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+
+.faq-item > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.faq-item > p {
+  margin: 10px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* 노트 허브: 단원 10개를 섹션 목록과 함께 나열한다 (크롤러가 노트에 닿는 정적 경로). */
+.hub-intro {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin: 0 0 18px;
+}
+
+.hub-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hub-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hub-title {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.hub-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.hub-desc {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* 노트 페이지 상단 이동 경로 */
+.note-crumb {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* 소개·개인정보처리방침 같은 글 위주 문서 */
+.doc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.doc h2 {
+  font-size: 0.95rem;
+  margin: 22px 0 8px;
+}
+
+.doc h2:first-of-type {
+  margin-top: 12px;
+}
+
+.doc p,
+.doc ul {
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+.doc ul {
+  padding-left: 20px;
+}
+
+.doc li {
+  margin-bottom: 6px;
+}
+
+.doc code {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.85em;
+}
+
+.doc-updated {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 /* footer links */
 .site-footer {
   margin-top: 32px;

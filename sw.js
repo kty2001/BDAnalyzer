@@ -1,6 +1,6 @@
 // data_description.md 수정 후 flashcards.json을 재생성했거나 이 파일 목록이 바뀌면
 // 이 버전 문자열을 올려서 캐시된 구버전이 계속 보이는 일이 없도록 한다.
-const CACHE_NAME = "bda-cache-v13";
+const CACHE_NAME = "bda-cache-v15";
 
 const APP_SHELL = [
   "/",
@@ -8,7 +8,17 @@ const APP_SHELL = [
   "/pages/study.html",
   "/pages/list.html",
   "/pages/quiz.html",
-  "/pages/note.html",
+  "/pages/notes.html",
+  "/pages/note/1-1.html",
+  "/pages/note/1-2.html",
+  "/pages/note/1-3.html",
+  "/pages/note/2-1.html",
+  "/pages/note/2-2.html",
+  "/pages/note/2-3.html",
+  "/pages/note/3-1.html",
+  "/pages/note/3-2.html",
+  "/pages/note/4-1.html",
+  "/pages/note/4-2.html",
   "/pages/contact.html",
   "/manifest.webmanifest",
   "/icons/icon.svg",

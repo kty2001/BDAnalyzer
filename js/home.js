@@ -113,7 +113,7 @@ function noteTrackHtml(set, notesData) {
         <span class="track-meta">${note.sections.length}개 섹션 · 핵심 개념 정리</span>
       </div>
       <div class="track-actions">
-        <a class="btn btn-note" href="/pages/note.html?set=${setParam}">노트 보기</a>
+        <a class="btn btn-note" href="/pages/note/${setParam}">노트 보기</a>
       </div>
     </div>`;
 }
