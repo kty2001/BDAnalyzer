@@ -250,7 +250,7 @@ function startConfirm(btn) {
   clearConfirm();
   btn.dataset.label = btn.textContent;
   btn.dataset.aria = btn.getAttribute("aria-label") ?? btn.textContent;
-  btn.textContent = btn.dataset.count ? `${btn.dataset.count}개 기록 삭제` : "초기화?";
+  btn.textContent = btn.dataset.count ? `${btn.dataset.count}개 기록 삭제` : "초기화";
   btn.setAttribute("aria-label", `${btn.dataset.aria} - 다시 누르면 삭제됩니다`);
   btn.classList.add("confirming");
   pendingBtn = btn;
