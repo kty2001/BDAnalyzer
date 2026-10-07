@@ -750,5 +750,7 @@
 
 지금 플래시카드는 필기(용어 암기) 대상이라 아래 자료는 반영하지 않았다. 나중에 실기(작업형 코딩) 대비 콘텐츠를 만들 때 참고할 오픈 자료 후보.
 
+> 실기 조사 결과는 `data/practical_reference.md`로 옮겨 정리했다 (2026-10-07). 아래 두 링크도 그 문서의 학습 자료 표에 포함.
+
 - [GitHub: lovedlim/BigDataCertificationCourses](https://github.com/lovedlim/BigDataCertificationCourses) — 작업형1/2/3 예시 및 기출 코드, 필답형은 가답안 링크만 제공
 - [Kaggle: agileteam/bigdatacertificationkr](https://www.kaggle.com/datasets/agileteam/bigdatacertificationkr) — 작업형(코딩) 실습용 CSV 데이터셋
