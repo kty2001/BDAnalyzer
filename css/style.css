@@ -1783,3 +1783,57 @@ a:hover {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* 함수 카드 예시 코드: 고정폭에서 한글이 두 칸을 차지해 390px에서 40%가 가로 스크롤이 생겼다.
+   1~3줄 짧은 코드라 스크롤보다 줄바꿈이 읽기 쉬워 감싸고, 이어지는 줄은 들여써 구분한다. 주석은 흐리게. */
+.prac-code {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  background: var(--bg);
+  border-radius: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, "Cascadia Code", Consolas, "D2Coding", monospace;
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+.prac-code code {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* 줄마다 블록으로 두고 접힌 부분만 내어쓴다 (hanging indent) */
+.prac-ln {
+  display: block;
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+}
+
+.prac-cm {
+  color: var(--text-muted);
+}
+
+.prac-vars {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.prac-vars-label {
+  display: inline-block;
+  margin-right: 6px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.prac-vars code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, "D2Coding", monospace;
+  font-size: 0.92em;
+  color: var(--text);
+}

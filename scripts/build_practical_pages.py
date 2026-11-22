@@ -6,9 +6,12 @@
 - `## 부록` 이후(문제 목록)와 기출 밖 표의 `쓰인 문제` 열은 출처 사이트의 문제 제목이라 쓰지 않는다.
 - 인라인 서식은 `코드`와 **굵게** 두 가지. 이스케이프를 먼저 하고, 코드 구간을 떼어 둔 뒤 굵게를
   바꾼다 — 코드 안의 `** 0.5` 같은 거듭제곱이 굵게로 오인되지 않게 하기 위함이다.
+- 함수 카드의 예시 코드는 data/practical_examples.md에서 읽는다. `### 키`가 원자료 표의 함수 칸
+  문자열과 정확히 같아야 연결되며, 예시가 없는 카드·연결되지 않는 예시가 있으면 빌드를 막는다.
 - 검증 실패 시 파일을 하나도 쓰지 않고 종료 코드 1로 끝낸다.
 """
 
+import ast
 import html
 import re
 import sys
@@ -16,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "빅분기_실기_함수정리.md"
+EXAMPLES = ROOT / "data" / "practical_examples.md"
 HUB = ROOT / "pages" / "practical.html"
 OUT_DIR = ROOT / "pages" / "practical"
 
@@ -31,6 +35,11 @@ TYPE_SHORT = {1: "전처리", 2: "모델링", 3: "통계"}
 
 # 기출 범위 빈도 구간: (제목, 최소 빈도, 처음에 펼칠지)
 TIERS = [("필수", 10, True), ("자주", 3, True), ("가끔", 1, False)]
+
+# 예시 코드 한도: 줄 수(여러 함수를 묶은 행은 6줄까지), 줄 길이는 넘으면 경고만
+MAX_LINES = 3
+MAX_LINES_COMBINED = 6
+WARN_LINE_LEN = 44
 
 CODE_RE = re.compile(r"`([^`]+)`")
 BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
@@ -157,6 +166,60 @@ def row(lineno, freq, mock, func, use, args):
     }
 
 
+def parse_examples(md_text):
+    """`## 작업형N` → `> 변수:` 안내 → `### 키` + 펜스 코드 블록.
+
+    반환: ({(n, 키): 코드}, {n: 변수 안내}). 키 중복·코드 블록 누락은 BuildError.
+    """
+    examples, guides = {}, {}
+    n = key = None
+    code = None  # 펜스 안이면 줄 목록
+    for lineno, line in enumerate(md_text.splitlines(), 1):
+        if code is not None:
+            if line.strip() == "```":
+                if key is None:
+                    raise BuildError(f"예시 {lineno}행: 소제목 없는 코드 블록")
+                examples[(n, key)] = "\n".join(code)
+                code = key = None
+            else:
+                code.append(line)
+            continue
+        m = re.match(r"## 작업형(\d)\s*$", line)
+        if m:
+            n, key = int(m.group(1)), None
+            continue
+        if n is None:
+            continue
+        if line.startswith("> 변수:"):
+            guides[n] = line[len("> 변수:"):].strip()
+        elif line.startswith("### "):
+            if key is not None:
+                raise BuildError(f"예시 {lineno}행: 앞 소제목 {key!r}에 코드 블록이 없음")
+            key = line[4:].strip()
+            if (n, key) in examples:
+                raise BuildError(f"예시 {lineno}행: 작업형{n} 키 중복 {key!r}")
+        elif line.startswith("```"):
+            code = []
+    if code is not None:
+        raise BuildError("예시: 닫히지 않은 코드 블록")
+    if key is not None:
+        raise BuildError(f"예시: 마지막 소제목 {key!r}에 코드 블록이 없음")
+    return examples, guides
+
+
+def code_html(code):
+    """이스케이프 먼저, 그다음 줄마다 첫 `#`부터를 주석 span으로 (예시 문자열에는 `#`을 쓰지 않는다).
+
+    좁은 화면에서 긴 줄이 접힐 때 이어지는 부분을 들여쓰도록 줄마다 블록 span(.prac-ln)으로 감싼다.
+    """
+    out = []
+    for line in html.escape(code, quote=False).split("\n"):
+        i = line.find("#")
+        body = line if i < 0 else f'{line[:i]}<span class="prac-cm">{line[i:]}</span>'
+        out.append(f'<span class="prac-ln">{body}</span>')
+    return '<pre class="prac-code"><code>' + "".join(out) + "</code></pre>"
+
+
 # ---------------------------------------------------------------- 렌더
 
 def head(title, desc):
@@ -206,6 +269,7 @@ def func_card(item, total, outside=False):
         "</div>"
         f'<div class="prac-bar" title="{total}문제 중 {item["freq"]}문제 ({pct}%)"><span style="width:{max(pct, 2)}%"></span></div>'
         f'<p class="prac-use">{inline(item["use"])}</p>'
+        f'{code_html(item["example"])}'
         f"{args}{mock}"
         "</li>"
     )
@@ -275,6 +339,7 @@ def type_page(t, types):
     <span>기출 범위 <strong>{len(t["inside"])}</strong>개</span>
     <span>기출 밖 <strong>{len(t["outside"])}</strong>개</span>
   </div>
+  <p class="prac-vars"><span class="prac-vars-label">예시 변수</span>{inline(t["guide"])}</p>
 
   <section class="prac-section">
     <h2 class="prac-h2">모듈</h2>
@@ -379,9 +444,50 @@ def validate(types, pages):
     return errors
 
 
+def attach_examples(types, examples, guides):
+    """카드마다 예시를 붙인다. 반환: (오류 목록, 경고 목록)."""
+    errors, warnings, used = [], [], set()
+    for n, t in types.items():
+        if not guides.get(n):
+            errors.append(f"예시: 작업형{n}의 '> 변수:' 안내가 없음")
+        t["guide"] = guides.get(n, "")
+        for item in t["inside"] + t["outside"]:
+            key = (n, item["func"])
+            code = examples.get(key)
+            if code is None:
+                errors.append(f"예시 없음: 작업형{n} {item['func']}")
+                item["example"] = ""
+                continue
+            used.add(key)
+            item["example"] = code
+            lines = code.split("\n")
+            limit = MAX_LINES_COMBINED if item["func"].count("`") > 4 else MAX_LINES
+            if not code.strip():
+                errors.append(f"예시가 비어 있음: 작업형{n} {item['func']}")
+            if len(lines) > limit:
+                errors.append(f"예시 {len(lines)}줄 > {limit}줄: 작업형{n} {item['func']}")
+            try:
+                ast.parse(code)
+            except SyntaxError as exc:
+                errors.append(f"예시 문법 오류: 작업형{n} {item['func']} ({exc.msg})")
+            for line in lines:
+                if len(line) > WARN_LINE_LEN:
+                    warnings.append(f"작업형{n} {item['func']}: {len(line)}자 {line.strip()[:30]}…")
+    for key in sorted(set(examples) - used):
+        errors.append(f"연결되지 않은 예시: 작업형{key[0]} {key[1]}")
+    return errors, warnings
+
+
 def build():
     try:
         types = parse(SRC.read_text(encoding="utf-8"))
+        examples, guides = parse_examples(EXAMPLES.read_text(encoding="utf-8"))
+        ex_errors, ex_warnings = attach_examples(types, examples, guides)
+        if ex_errors:
+            print(f"FAILED: 예시 오류 {len(ex_errors)}건 — 파일을 쓰지 않았습니다.")
+            for message in ex_errors:
+                print(f"  {message}")
+            return 1
         pages = {f"t{n}": type_page(t, types) for n, t in types.items()}
         pages["hub"] = hub_page(types)
     except (BuildError, KeyError, ValueError) as exc:
@@ -403,8 +509,11 @@ def build():
     for n, t in types.items():
         print(
             f"작업형{n}: {t['count']}문제 · 모듈 {len(t['modules'])} · "
-            f"기출 범위 {len(t['inside'])} · 기출 밖 {len(t['outside'])}"
+            f"기출 범위 {len(t['inside'])} · 기출 밖 {len(t['outside'])} · "
+            f"예시 {sum(1 for x in t['inside'] + t['outside'] if x['example'])}"
         )
+    for message in ex_warnings:
+        print(f"  경고(줄 길이 {WARN_LINE_LEN}자 초과): {message}")
     print("  /pages/practical.html")
     for name in pages:
         print(f"  /pages/practical/{name}.html")

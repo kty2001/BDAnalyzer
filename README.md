@@ -353,6 +353,7 @@ MPA라 라우터(`app.js`)가 필요 없다. HTML마다 자기 화면 전용 스
 │   ├── quiz_description.md  # 예상문제 원자료 (빌드 입력, 정답 포함)
 │   ├── quiz.json            # 빌드 산출물
 │   ├── notes_description.md # 정리 노트 원자료 (빌드 입력)
+│   ├── practical_examples.md # 실기 함수 카드 예시 코드 원자료 (빌드 입력, 직접 작성)
 │   └── notes.json           # 빌드 산출물
 ├── sitemap.xml              # 색인 대상 12개 URL (빌드 생성)
 └── scripts/
