@@ -15,6 +15,7 @@ import ast
 import html
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,10 +37,16 @@ TYPE_SHORT = {1: "전처리", 2: "모델링", 3: "통계"}
 # 기출 범위 빈도 구간: (제목, 최소 빈도, 처음에 펼칠지)
 TIERS = [("필수", 10, True), ("자주", 3, True), ("가끔", 1, False)]
 
-# 예시 코드 한도: 줄 수(여러 함수를 묶은 행은 6줄까지), 줄 길이는 넘으면 경고만
+# 예시 코드 한도: 줄 수(여러 함수를 묶은 행은 6줄까지)는 오류, 표시 폭은 넘으면 경고만.
+# 표시 폭은 한글 등 전각 문자를 2칸으로 센다(고정폭 글꼴에서 실제로 두 칸을 차지). 390px 화면의
+# 코드 영역이 약 44칸이고, 줄 끝 주석은 좁은 화면에서 다음 줄로 내려가므로 코드 부분만 센다.
 MAX_LINES = 3
 MAX_LINES_COMBINED = 6
-WARN_LINE_LEN = 44
+WARN_WIDTH = 44
+
+
+def display_width(text):
+    return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in text)
 
 CODE_RE = re.compile(r"`([^`]+)`")
 BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
@@ -211,11 +218,19 @@ def code_html(code):
     """이스케이프 먼저, 그다음 줄마다 첫 `#`부터를 주석 span으로 (예시 문자열에는 `#`을 쓰지 않는다).
 
     좁은 화면에서 긴 줄이 접힐 때 이어지는 부분을 들여쓰도록 줄마다 블록 span(.prac-ln)으로 감싼다.
+    줄 끝 주석은 코드(.prac-src)와 나눠 두고, CSS가 좁은 화면에서만 다음 줄로 내린다(단어 중간 끊김 방지).
+    주석만 있는 줄은 그대로 한 줄로 둔다.
     """
     out = []
     for line in html.escape(code, quote=False).split("\n"):
         i = line.find("#")
-        body = line if i < 0 else f'{line[:i]}<span class="prac-cm">{line[i:]}</span>'
+        if i < 0:
+            body = line
+        elif not line[:i].strip():
+            body = f'<span class="prac-cm">{line}</span>'
+        else:
+            src = line[:i].rstrip()
+            body = f'<span class="prac-src">{src}</span> <span class="prac-cm prac-cm-tail">{line[i:]}</span>'
         out.append(f'<span class="prac-ln">{body}</span>')
     return '<pre class="prac-code"><code>' + "".join(out) + "</code></pre>"
 
@@ -235,7 +250,7 @@ def head(title, desc):
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="stylesheet" href="/css/style.css" />
 </head>
-<body>
+<body class="prac-page">
 <div class="container">
 """
 
@@ -471,8 +486,9 @@ def attach_examples(types, examples, guides):
             except SyntaxError as exc:
                 errors.append(f"예시 문법 오류: 작업형{n} {item['func']} ({exc.msg})")
             for line in lines:
-                if len(line) > WARN_LINE_LEN:
-                    warnings.append(f"작업형{n} {item['func']}: {len(line)}자 {line.strip()[:30]}…")
+                width = display_width(line.split("#")[0].rstrip())
+                if width > WARN_WIDTH:
+                    warnings.append(f"작업형{n} {item['func']}: {width}칸 {line.strip()}")
     for key in sorted(set(examples) - used):
         errors.append(f"연결되지 않은 예시: 작업형{key[0]} {key[1]}")
     return errors, warnings
@@ -513,7 +529,7 @@ def build():
             f"예시 {sum(1 for x in t['inside'] + t['outside'] if x['example'])}"
         )
     for message in ex_warnings:
-        print(f"  경고(줄 길이 {WARN_LINE_LEN}자 초과): {message}")
+        print(f"  경고(코드 표시 폭 {WARN_WIDTH}칸 초과): {message}")
     print("  /pages/practical.html")
     for name in pages:
         print(f"  /pages/practical/{name}.html")

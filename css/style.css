@@ -1418,7 +1418,8 @@ a:hover {
 
 /* ───────── 실기 함수 정리 (pages/practical*) ─────────
    표는 390px에서 5칸이 가로 스크롤로 밀려 읽기 어려워, 함수 하나를 카드 하나로 쌓는다.
-   600px 이상에서만 2열. 기출 밖은 점선 테두리로 "나중에 봐도 되는" 범위임을 드러낸다. */
+   전 구간 1열 — 컨테이너가 최대 720px라 2열이면 카드가 모바일 폭(약 340px)과 같아져 예시 코드가
+   접히고 빽빽해 보였다. 기출 밖은 점선 테두리로 "나중에 봐도 되는" 범위임을 드러낸다. */
 .notes-cta .btn + .btn {
   margin-top: 8px;
 }
@@ -1616,7 +1617,7 @@ a:hover {
   padding: 0;
   margin: 8px 0 0;
   display: grid;
-  gap: 8px;
+  gap: 12px;
 }
 
 .prac-card {
@@ -1778,12 +1779,6 @@ a:hover {
   text-align: center;
 }
 
-@media (min-width: 600px) {
-  .prac-list {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
 /* 함수 카드 예시 코드: 고정폭에서 한글이 두 칸을 차지해 390px에서 40%가 가로 스크롤이 생겼다.
    1~3줄 짧은 코드라 스크롤보다 줄바꿈이 읽기 쉬워 감싸고, 이어지는 줄은 들여써 구분한다. 주석은 흐리게. */
 .prac-code {
@@ -1836,4 +1831,32 @@ a:hover {
   font-family: ui-monospace, "Cascadia Code", Consolas, "D2Coding", monospace;
   font-size: 0.92em;
   color: var(--text);
+}
+
+/* 줄 끝 주석: 넓은 화면에서는 같은 줄 끝, 좁은 화면에서는 코드 아래 단독 줄로 내려
+   단어 중간에서 끊기지 않게 한다 (주석만 있는 줄은 원래부터 단독 줄). */
+@media (max-width: 599px) {
+  .prac-cm-tail {
+    display: block;
+    text-indent: 0;
+  }
+}
+
+/* 좁은 화면에서는 컨테이너·카드·코드블록 여백을 조금씩 줄여 코드 영역을 2~3칸 넓힌다.
+   .container는 공용이라 실기 페이지(body.prac-page)에만 적용한다. */
+@media (max-width: 480px) {
+  .prac-page .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .prac-card {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .prac-code {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
 }

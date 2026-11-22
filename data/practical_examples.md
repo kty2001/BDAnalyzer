@@ -427,7 +427,8 @@ df['매출'].rank(method='min',
 
 ### `np.select()`
 ```python
-cond = [df['매출'] >= 200, df['매출'] >= 100]
+cond = [df['매출'] >= 200,
+        df['매출'] >= 100]
 np.select(cond, ['상', '중'], default='하')
 ```
 
@@ -784,7 +785,8 @@ train['등급'].unique()
 
 ### `pd.to_numeric()`
 ```python
-pd.to_numeric(train['금액'], errors='coerce')
+pd.to_numeric(train['금액'],
+              errors='coerce')
 ```
 
 ## 작업형3
@@ -803,7 +805,8 @@ round(res.pvalue, 4)
 
 ### `.fit()`
 ```python
-model = smf.ols('몸무게 ~ 키', data=df).fit()
+model = smf.ols('몸무게 ~ 키',
+                data=df).fit()
 ```
 
 ### `.summary()`
@@ -830,7 +833,8 @@ model.params['키']   # 키의 회귀계수
 
 ### `.predict()`
 ```python
-new = pd.DataFrame({'키': [170], '나이': [30]})
+new = pd.DataFrame({'키': [170],
+                    '나이': [30]})
 model.predict(new)
 ```
 
@@ -853,8 +857,8 @@ lmodel = smf.logit('합격 ~ 점수 + 나이',
 ### `pd.DataFrame()`
 ```python
 obs = pd.DataFrame([[30, 10], [20, 40]],
-                   index=['남', '여'],
-                   columns=['합격', '불합격'])
+    index=['남', '여'],
+    columns=['합격', '불합격'])
 ```
 
 ### `.loc[]`
@@ -967,7 +971,8 @@ stats.chisquare(f_obs=obs, f_exp=exp)
 
 ### `stats.pearsonr()`
 ```python
-r, p = stats.pearsonr(df['키'], df['몸무게'])
+r, p = stats.pearsonr(df['키'],
+                      df['몸무게'])
 ```
 
 ### `.confidence_interval()`
@@ -1015,8 +1020,8 @@ stats.bartlett(a, b)   # 등분산 검정
 
 ### `stats.f_oneway()`
 ```python
-g = [x['점수'] for _, x in df.groupby('그룹')]
-stats.f_oneway(*g)
+g = df.groupby('그룹')['점수']
+stats.f_oneway(*[v for _, v in g])
 ```
 
 ### `anova_lm()`
@@ -1032,8 +1037,8 @@ stats.shapiro(a)   # 정규성 검정
 
 ### `stats.kruskal()`
 ```python
-g = [x['점수'] for _, x in df.groupby('그룹')]
-stats.kruskal(*g)
+g = df.groupby('그룹')['점수']
+stats.kruskal(*[v for _, v in g])
 ```
 
 ### `stats.binom.sf()`, `stats.poisson.sf()`, `stats.norm.sf()`
