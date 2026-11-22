@@ -4,6 +4,7 @@
 const MENU_ITEMS = [
   { href: "/", label: "홈" },
   { href: "/pages/quiz.html", label: "필기 예상문제" },
+  { href: "/pages/practical.html", label: "실기 함수 정리" },
   { href: "/pages/study.html?mode=review", label: "전체 오답노트" },
   { href: "/pages/study.html?mode=random", label: "전체 무작위 학습" },
   { href: "/pages/search.html", label: "용어 검색" },

@@ -193,6 +193,8 @@ data/notes.json            →  scripts/build_note_pages.py  →  pages/note/*.h
 /pages/quiz.html?mode=wrong          → 예상문제: 전체 틀린 문제만
 /pages/notes                         → 단원 정리 노트 목차 허브 (정적, 색인 대상)
 /pages/note/1-1                      → 단원 정리 노트 (정적 생성, 읽기 전용, 색인 대상)
+/pages/practical.html                → 실기 함수 정리 허브 (정적 생성, noindex)
+/pages/practical/t1.html             → 실기 작업형1~3별 함수·메소드·모듈 (t1~t3, 기출 범위/기출 밖 → 빈도순)
 /pages/about                         → 사이트 소개 (noindex)
 /pages/privacy                       → 개인정보처리방침 (noindex)
 /pages/contact.html                  → 문의 (유형·문항 번호를 쿼리스트링으로 미리 채울 수 있음)
@@ -322,6 +324,8 @@ MPA라 라우터(`app.js`)가 필요 없다. HTML마다 자기 화면 전용 스
 │   ├── quiz.html            # 필기 예상문제 풀이 (전체/과목/단원/틀린문제 공용)
 │   ├── notes.html           # 정리 노트 목차 허브 (빌드 생성, 색인 대상)
 │   ├── note/                # 단원별 정리 노트 10개 (빌드 생성, 색인 대상)
+│   ├── practical.html       # 실기 함수 정리 허브 (빌드 생성, noindex)
+│   ├── practical/           # 실기 작업형별 페이지 t1~t3 (빌드 생성, noindex)
 │   ├── about.html           # 사이트 소개 (noindex)
 │   ├── privacy.html         # 개인정보처리방침 (noindex, 애드센스 필수)
 │   └── contact.html         # 문의 (유형 선택 → 메일 제목·본문 자동 작성)
@@ -355,6 +359,7 @@ MPA라 라우터(`app.js`)가 필요 없다. HTML마다 자기 화면 전용 스
     ├── build_quiz.py
     ├── build_notes.py
     ├── build_note_pages.py  # notes.json → 정적 노트 페이지 + 허브 + sitemap
+    ├── build_practical_pages.py  # 빅분기_실기_함수정리.md → 실기 페이지 4개 (부록·문제 제목은 제외)
     ├── check_seo.py         # 배포·재신청 전 색인 정합성 점검 (빌드 아님)
     └── audit_copyright.py   # 원본 PDF ↔ 배포 콘텐츠 대조 (빌드 아님, pypdf·PDF·.env 필요)
 ```

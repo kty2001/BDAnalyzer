@@ -1415,3 +1415,371 @@ a:hover {
     padding-right: 22px;
   }
 }
+
+/* ───────── 실기 함수 정리 (pages/practical*) ─────────
+   표는 390px에서 5칸이 가로 스크롤로 밀려 읽기 어려워, 함수 하나를 카드 하나로 쌓는다.
+   600px 이상에서만 2열. 기출 밖은 점선 테두리로 "나중에 봐도 되는" 범위임을 드러낸다. */
+.notes-cta .btn + .btn {
+  margin-top: 8px;
+}
+
+.prac-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.prac-tab {
+  display: block;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.prac-tab small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.prac-tab:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+}
+
+.prac-tab.current {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.prac-tab.current small {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.prac-intro {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+}
+
+.prac-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.prac-stats span {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.prac-stats strong {
+  color: var(--text);
+}
+
+.prac-section {
+  margin-top: 26px;
+}
+
+.prac-h2 {
+  font-size: 1rem;
+  margin: 0 0 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.prac-h2-sub {
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.prac-note {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0 0 8px;
+}
+
+.prac-card code,
+.prac-chip code,
+.prac-import code,
+.prac-legend code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, "D2Coding", monospace;
+  font-size: 0.92em;
+}
+
+/* 모듈: import 줄은 길어도 줄바꿈하지 않고 그 블록만 가로로 민다 (복사해 쓰기 쉽게). */
+.prac-modules {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.prac-module {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.prac-module-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.prac-module-name {
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.prac-module-freq {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.prac-import {
+  margin-top: 6px;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+/* 빈도 구간 아코디언 */
+.prac-tier {
+  margin-bottom: 10px;
+}
+
+.prac-tier > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.prac-tier > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prac-tier > summary::after {
+  content: "▸";
+  color: var(--text-muted);
+  transition: transform 0.15s ease;
+}
+
+.prac-tier[open] > summary::after {
+  transform: rotate(90deg);
+}
+
+.prac-tier-name {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.prac-tier-range {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* 함수 카드 */
+.prac-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.prac-card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 10px 12px;
+}
+
+.prac-card-out {
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.prac-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.prac-func {
+  min-width: 0;
+  font-weight: 600;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.prac-freq {
+  flex: none;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+
+.prac-bar {
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.prac-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.prac-card-out .prac-freq {
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+.prac-card-out .prac-bar > span {
+  background: var(--text-muted);
+}
+
+.prac-use {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.prac-args {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.prac-arg {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1px 6px;
+  overflow-wrap: anywhere;
+}
+
+.prac-mock {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  border: 1px dashed var(--border);
+  border-radius: 999px;
+  padding: 0 7px;
+}
+
+/* 허브 */
+.prac-hub-title {
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.prac-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 6px 0 4px;
+}
+
+.prac-chip {
+  font-size: 0.74rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+.prac-hub-card .btn {
+  margin-top: 6px;
+}
+
+.prac-legend {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-top: 16px;
+}
+
+.prac-legend > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.prac-legend dl {
+  margin: 4px 0 0;
+}
+
+.prac-legend dt {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-top: 10px;
+}
+
+.prac-legend dd {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.prac-source {
+  margin: 28px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (min-width: 600px) {
+  .prac-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
