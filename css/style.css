@@ -1611,6 +1611,10 @@ a:hover {
   color: var(--text-muted);
 }
 
+.prac-tier > .prac-modules {
+  margin-top: 8px;
+}
+
 /* 함수 카드 */
 .prac-list {
   list-style: none;

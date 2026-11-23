@@ -12,15 +12,11 @@
 
 > 변수: `df`는 지역·상품·매출·수량·이름·코드·날짜(datetime)·시작·종료 열이 있는 판매 기록 표, `store`는 지역별 지점 정보 표
 
-### `pd.read_csv()`
-```python
-df = pd.read_csv('data.csv')
-```
-
 ### `round()`
 ```python
 # 소수 둘째 자리까지 반올림해 제출
 round(df['매출'].mean(), 2)
+df.groupby('지역')['매출'].mean().round(1)
 ```
 
 ### `.mean()`
@@ -50,6 +46,8 @@ df.groupby(['지역', '상품'])['매출'].sum()
 ### `.max()`
 ```python
 df['매출'].max()
+mn, mx = df['매출'].min(), df['매출'].max()
+(df['매출'] - mn) / (mx - mn)  # Min-Max
 ```
 
 ### `len()`
@@ -78,7 +76,8 @@ df['지역'].value_counts(normalize=True)
 
 ### `int()`
 ```python
-int(df['매출'].sum())   # 정수로 제출
+int(df['매출'].sum())  # 정수로 제출
+float(df['매출'].mean())  # 실수로 제출
 ```
 
 ### `.idxmax()`
@@ -95,7 +94,8 @@ s.index[0]   # 가장 많이 나온 지역
 
 ### `.isnull()`
 ```python
-df.isnull().sum()   # 열별 결측 개수
+df.isnull().sum()  # 열별 결측 개수
+df['매출'].isna().sum()  # isna도 같음
 ```
 
 ### `pd.to_datetime()`
@@ -119,17 +119,13 @@ iqr = q3 - q1
 ### `.abs()`
 ```python
 (df['매출'] - df['매출'].mean()).abs()
+# 값 하나는 내장 abs
+abs(df['매출'].mean() - df['매출'].median())
 ```
 
 ### `.fillna()`
 ```python
 df['매출'] = df['매출'].fillna(0)
-```
-
-### `.min()`
-```python
-mn, mx = df['매출'].min(), df['매출'].max()
-(df['매출'] - mn) / (mx - mn)   # Min-Max
 ```
 
 ### `.dropna()`
@@ -144,8 +140,9 @@ df['매출'].median()
 
 ### `.shape`
 ```python
-df.shape      # (행 수, 열 수)
-df.shape[0]   # 행 수
+df.shape  # (행 수, 열 수)
+df.shape[0]  # 행 수
+df.size  # 행 수 × 열 수
 ```
 
 ### `.transform()`
@@ -157,19 +154,15 @@ df['매출'].fillna(g.transform('mean'))
 
 ### `.str[]`
 ```python
-df['코드'].str[:2]   # 앞 두 글자
-df['코드'].str.split('-').str[1]
+df['코드'].str[:2]  # 앞 두 글자
+df['코드'].str.split('-')  # 리스트로 나눔
+df['코드'].str.split('-').str[1]  # 두 번째 조각
 ```
 
 ### `.columns`
 ```python
 df.columns      # 열 이름 목록
 df.columns[2]   # 세 번째 열 이름
-```
-
-### `.copy()`
-```python
-df2 = df.copy()   # 원본은 그대로 둠
 ```
 
 ### `.std()`
@@ -184,17 +177,6 @@ z = (df['매출'] - m) / s
 df[df['이름'].str.contains('김')]
 ```
 
-### `.str.split()`
-```python
-df['코드'].str.split('-')
-df['코드'].str.split('-', expand=True)
-```
-
-### `abs()`
-```python
-abs(df['매출'].mean() - df['매출'].median())
-```
-
 ### `.drop()`
 ```python
 df.drop(columns=['코드'])
@@ -202,13 +184,11 @@ df.drop(columns=['코드'])
 
 ### `.dt.dayofweek`
 ```python
-df['날짜'].dt.dayofweek   # 월=0 ~ 일=6
+df['날짜'].dt.dayofweek  # 월=0 ~ 일=6
 df[df['날짜'].dt.dayofweek >= 5]  # 주말
-```
-
-### `.dt.year`
-```python
 df['날짜'].dt.year
+df['날짜'].dt.month
+df['날짜'].dt.hour
 ```
 
 ### `.nunique()`
@@ -227,41 +207,16 @@ df['수량'].astype(float)
 (df['매출'] > 100).astype(int)  # True=1
 ```
 
-### `.describe()`
-```python
-df['매출'].describe()  # 개수·평균·사분위수
-```
-
 ### `.drop_duplicates()`
 ```python
 df.drop_duplicates(subset=['지역'],
                    keep='last')
 ```
 
-### `.dt.hour`
-```python
-df['날짜'].dt.hour
-```
-
-### `.dt.month`
-```python
-df['날짜'].dt.month
-```
-
 ### `.dt.total_seconds()`
 ```python
 diff = df['종료'] - df['시작']
 diff.dt.total_seconds() / 60   # 분
-```
-
-### `.dtypes`
-```python
-df.dtypes   # 열별 자료형
-```
-
-### `.isna()`
-```python
-df['매출'].isna().sum()
 ```
 
 ### `.nlargest()`
@@ -272,6 +227,7 @@ df.nlargest(3, '매출')   # 매출 상위 3행
 ### `.notna()`
 ```python
 df[df['매출'].notna()]
+df['매출'].notnull().sum()  # notnull도 같음
 ```
 
 ### `.replace()`
@@ -282,16 +238,12 @@ df['지역'].replace({'서울': '수도권'})
 ### `.str.lower()`
 ```python
 df['코드'].str.lower()
+df['코드'].str.upper()
 ```
 
 ### `.str.replace()`
 ```python
 df['코드'].str.replace('-', '')
-```
-
-### `float()`
-```python
-float(df['매출'].mean())
 ```
 
 ### `.clip()`
@@ -310,21 +262,11 @@ df['매출'].corr(df['수량'])
 df['매출'].count()   # 결측 제외 개수
 ```
 
-### `.info()`
-```python
-df.info()   # 자료형·결측 개요
-```
-
 ### `.melt()`
 ```python
 df.melt(id_vars='지역',
         value_vars=['매출', '수량'],
         var_name='항목', value_name='값')
-```
-
-### `.notnull()`
-```python
-df['매출'].notnull().sum()
 ```
 
 ### `.pivot_table()` / `pd.pivot_table()`
@@ -345,34 +287,14 @@ pd.DataFrame({'지역': ['서울', '부산'],
               '매출': [100, 200]})
 ```
 
-### `.round()`
-```python
-df.groupby('지역')['매출'].mean().round(1)
-```
-
 ### `.select_dtypes()`
 ```python
 df.select_dtypes(include='number')
 ```
 
-### `.size`
-```python
-df.size   # 행 수 × 열 수
-```
-
 ### `.str.startswith()`
 ```python
 df[df['코드'].str.startswith('AB')]
-```
-
-### `.str.upper()`
-```python
-df['코드'].str.upper()
-```
-
-### `.values`
-```python
-df['매출'].values   # numpy 배열
 ```
 
 ### `.var()`
@@ -478,12 +400,6 @@ df['코드'].apply(lambda x: x.endswith('2'))
 
 > 변수: `train`·`test`는 id·등급·나이·금액·가입일 열이 있는 표(train에만 타깃 `y`), `all_df`는 두 표를 합쳐 인코딩한 표, `X`·`X_test`는 인코딩을 마친 입력, `X_tr`·`X_val`·`y_tr`·`y_val`은 검증용 분할, `model`은 학습된 모델, `pred`는 검증 데이터 예측값, `pred_test`는 test 예측값
 
-### `pd.read_csv()`
-```python
-train = pd.read_csv('train.csv')
-test = pd.read_csv('test.csv')
-```
-
 ### `.shape`
 ```python
 train.shape, test.shape
@@ -495,11 +411,6 @@ X.shape[1] == X_test.shape[1]  # 열 수 일치
 model.fit(X_tr, y_tr)
 ```
 
-### `.head()`
-```python
-train.head()
-```
-
 ### `.pop()`
 ```python
 y = train.pop('y')   # 타깃만 빼냄
@@ -509,11 +420,6 @@ y = train.pop('y')   # 타깃만 빼냄
 ```python
 result = pd.DataFrame({'pred': pred_test})
 result.to_csv('result.csv', index=False)
-```
-
-### `pd.DataFrame()`
-```python
-pd.DataFrame({'pred': pred_test})
 ```
 
 ### `train_test_split()`
@@ -553,41 +459,19 @@ train.drop(columns='id')
 
 ### `RandomForestClassifier()`
 ```python
-model = RandomForestClassifier(
-    random_state=0)
-model.fit(X_tr, y_tr)
+RandomForestClassifier(random_state=0)
+RandomForestRegressor(random_state=0)  # 회귀
 ```
 
 ### `.sum()`
 ```python
-train.isnull().sum()   # 열별 결측 개수
-```
-
-### `.value_counts()`
-```python
-train['y'].value_counts(normalize=True)
-```
-
-### `RandomForestRegressor()`
-```python
-model = RandomForestRegressor(
-    random_state=0)
-model.fit(X_tr, y_tr)
+train.isnull().sum()  # 열별 결측 개수
+train['나이'].isnull().mean()  # 결측 비율
 ```
 
 ### `f1_score()`
 ```python
 f1_score(y_val, pred, average='macro')
-```
-
-### `round()`
-```python
-round(f1_score(y_val, pred), 3)
-```
-
-### `.isnull()`
-```python
-train['나이'].isnull().mean()  # 결측 비율
 ```
 
 ### `.fillna()`
@@ -597,9 +481,8 @@ train['등급'] = train['등급'].fillna('없음')
 
 ### `LGBMRegressor()`
 ```python
-model = LGBMRegressor(random_state=0,
-                      verbose=-1)
-model.fit(X_tr, y_tr)
+LGBMRegressor(random_state=0, verbose=-1)
+LGBMClassifier(random_state=0, verbose=-1)  # 분류
 ```
 
 ### `.median()`
@@ -608,40 +491,14 @@ med = train['나이'].median()
 train['나이'] = train['나이'].fillna(med)
 ```
 
-### `.describe()`
-```python
-train.describe()
-```
-
 ### `mean_squared_error()`
 ```python
 mse = mean_squared_error(y_val, pred)
 rmse = mse ** 0.5
-```
-
-### `.info()`
-```python
-train.info()
-```
-
-### `.mean()`
-```python
-train['금액'].mean()
+root_mean_squared_error(y_val, pred)  # 바로 RMSE
 ```
 
 ### `.predict_proba()`
-```python
-proba = model.predict_proba(X_val)[:, 1]
-```
-
-### `LGBMClassifier()`
-```python
-model = LGBMClassifier(random_state=0,
-                       verbose=-1)
-model.fit(X_tr, y_tr)
-```
-
-### `roc_auc_score()`
 ```python
 proba = model.predict_proba(X_val)[:, 1]
 roc_auc_score(y_val, proba)  # 확률을 넣음
@@ -652,26 +509,14 @@ roc_auc_score(y_val, proba)  # 확률을 넣음
 pred = pred.clip(0, None)  # 음수 예측은 0
 ```
 
-### `.columns`
-```python
-train.columns
-```
-
-### `.dt.month` / `.dt.year`
-```python
-d = pd.to_datetime(train['가입일'])
-train['월'] = d.dt.month
-train['연'] = d.dt.year
-```
-
-### `.tolist()`
-```python
-X.columns.tolist()
-```
-
 ### `pd.to_datetime()`
 ```python
 d = pd.to_datetime(train['가입일'])
+train['연'] = d.dt.year
+train['월'] = d.dt.month
+train['일'] = d.dt.day
+train['요일'] = d.dt.dayofweek
+train['시'] = d.dt.hour
 ```
 
 ### `accuracy_score()`
@@ -690,44 +535,14 @@ rmsle = msle ** 0.5
 X.astype(float)
 ```
 
-### `.dt.day`
-```python
-pd.to_datetime(train['가입일']).dt.day
-```
-
-### `pd.Series()`
-```python
-pd.Series(pred).value_counts()
-```
-
 ### `mean_absolute_error()`
 ```python
 mean_absolute_error(y_val, pred)
 ```
 
-### `.dt.dayofweek`
-```python
-pd.to_datetime(train['가입일']).dt.dayofweek
-```
-
-### `.nunique()`
-```python
-train['등급'].nunique()   # 범주 수
-```
-
 ### `.drop_duplicates()`
 ```python
 train = train.drop_duplicates()
-```
-
-### `.min()`
-```python
-train['나이'].min()
-```
-
-### `root_mean_squared_error()`
-```python
-root_mean_squared_error(y_val, pred)
 ```
 
 ### `XGBClassifier()` / `XGBRegressor()`
@@ -737,23 +552,9 @@ model = XGBClassifier(random_state=0,
 model.fit(X_tr, y_tr)
 ```
 
-### `.dt.hour`
-```python
-pd.to_datetime(train['가입일']).dt.hour
-```
-
 ### `.dropna()`
 ```python
 train = train.dropna(subset=['y'])
-```
-
-### `.groupby()`, `.abs()`, `.max()`, `.dtypes`, `.str.replace()`, `int()`
-```python
-train.groupby('등급')['y'].mean()
-train.dtypes
-(y_val - pred).abs().max()
-train['등급'].str.replace('A', 'S')
-int(train['나이'].max())
 ```
 
 ### `.mode()`
@@ -773,16 +574,6 @@ mean_absolute_percentage_error(
 train.duplicated().sum()   # 중복 행 수
 ```
 
-### `.size()`
-```python
-train.groupby('등급').size()
-```
-
-### `.unique()`
-```python
-train['등급'].unique()
-```
-
 ### `pd.to_numeric()`
 ```python
 pd.to_numeric(train['금액'],
@@ -793,11 +584,6 @@ pd.to_numeric(train['금액'],
 
 > 변수: `df`는 키·몸무게·나이·점수·성별·그룹·합격(0/1) 열이 있는 표, `a`·`b`는 두 집단의 점수, `before`·`after`는 같은 대상의 전후 측정값, `model`은 `smf.ols('몸무게 ~ 키 + 나이', data=df).fit()`, `lmodel`은 `smf.logit('합격 ~ 점수 + 나이', data=df).fit()`, `res`는 `stats.ttest_ind(a, b)` 결과
 
-### `pd.read_csv()`
-```python
-df = pd.read_csv('data.csv')
-```
-
 ### `round()`
 ```python
 round(res.pvalue, 4)
@@ -805,8 +591,8 @@ round(res.pvalue, 4)
 
 ### `.fit()`
 ```python
-model = smf.ols('몸무게 ~ 키',
-                data=df).fit()
+model = smf.ols('몸무게 ~ 키 + C(성별)',
+                data=df).fit()  # C()는 범주형
 ```
 
 ### `.summary()`
@@ -820,15 +606,11 @@ df['점수'].mean()
 (df['점수'] >= 70).mean()   # 비율
 ```
 
-### `smf.ols()`
-```python
-smf.ols('몸무게 ~ 키 + 나이 + C(성별)',
-        data=df).fit()   # C()는 범주형
-```
-
 ### `.params`
 ```python
-model.params['키']   # 키의 회귀계수
+model.params['키']  # 키의 회귀계수
+model.pvalues  # 계수별 p-값
+model.rsquared  # 결정계수 R²
 ```
 
 ### `.predict()`
@@ -836,11 +618,6 @@ model.params['키']   # 키의 회귀계수
 new = pd.DataFrame({'키': [170],
                     '나이': [30]})
 model.predict(new)
-```
-
-### `.head()`
-```python
-df.head()
 ```
 
 ### `len()`
@@ -882,11 +659,6 @@ stats.ttest_1samp(a, popmean=70,
 df[['키', '몸무게']].corr(method='spearman')
 ```
 
-### `.pvalues`
-```python
-model.pvalues   # 계수별 p-값
-```
-
 ### `stats.ttest_ind()`
 ```python
 stats.ttest_ind(a, b, equal_var=True)
@@ -899,24 +671,10 @@ stats.ttest_ind(a, b, equal_var=False)
 (lmodel.predict(df) >= 0.5).astype(int)
 ```
 
-### `.drop()`
-```python
-df.drop(columns=['성별'])
-```
-
-### `.idxmax()`
-```python
-df.groupby('그룹')['점수'].mean().idxmax()
-```
-
-### `.rsquared`
-```python
-model.rsquared   # 결정계수 R²
-```
-
 ### `.std()`
 ```python
 se = a.std(ddof=1) / np.sqrt(len(a))  # 표준오차
+a.var(ddof=1)  # 표본분산
 ```
 
 ### `np.exp()`
@@ -943,30 +701,21 @@ p[p < 0.05].index   # 유의한 변수 이름
 
 ### `.pvalue`
 ```python
-res.pvalue
+res.statistic  # 검정통계량
+res.pvalue  # p-값
 ```
 
 ### `.value_counts()`
 ```python
-df['그룹'].value_counts()   # 관측도수
+obs = df['그룹'].value_counts()  # 관측도수
+exp = [len(df) / 3] * 3
+stats.chisquare(f_obs=obs, f_exp=exp)
 ```
 
 ### `pd.crosstab()`
 ```python
-pd.crosstab(df['성별'], df['합격'])
-```
-
-### `stats.chi2_contingency()`
-```python
 tab = pd.crosstab(df['성별'], df['합격'])
 c, p, dof, e = stats.chi2_contingency(tab)
-```
-
-### `stats.chisquare()`
-```python
-obs = df['그룹'].value_counts()
-exp = [len(df) / 3] * 3
-stats.chisquare(f_obs=obs, f_exp=exp)
 ```
 
 ### `stats.pearsonr()`
@@ -991,26 +740,6 @@ test = df.iloc[30:]
 ### `.llf`
 ```python
 -2 * lmodel.llf   # 잔차이탈도
-```
-
-### `.statistic`
-```python
-res.statistic   # t 통계량
-```
-
-### `.var()`
-```python
-a.var(ddof=1)   # 표본분산
-```
-
-### `.idxmin()`, `.sort_index()`, `.describe()`, `.nunique()`, `.notna()`, `.tolist()`, `.abs()`, `.columns`, `.max()`, `.min()`, `.str[]`, `int()`
-```python
-df['점수'].idxmin(), df['점수'].min()
-df['그룹'].value_counts().sort_index()
-df.describe(); df['그룹'].nunique()
-int(df['점수'].notna().sum())
-model.params.abs().max()
-df.columns.tolist(), df['성별'].str[0]
 ```
 
 ### `stats.bartlett()`

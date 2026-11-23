@@ -34,6 +34,56 @@ TYPE_INTRO = {
 }
 TYPE_SHORT = {1: "전처리", 2: "모델링", 3: "통계"}
 
+# 원자료 표는 그대로 두고 빌드에서만 빼거나 합친다. 키는 표의 함수 칸 문자열 그대로.
+# EXCLUDE: 시험장에서 칠 일 없거나 그 유형의 답 계산과 무관한 카드
+EXCLUDE = {
+    1: {"`pd.read_csv()`", "`.info()`", "`.dtypes`", "`.describe()`", "`.values`", "`.copy()`"},
+    2: {
+        "`pd.read_csv()`", "`.head()`", "`.info()`", "`.describe()`", "`.columns`", "`.tolist()`",
+        "`pd.Series()`", "`.mean()`", "`.min()`", "`round()`", "`.value_counts()`", "`.nunique()`",
+        "`.groupby()`, `.abs()`, `.max()`, `.dtypes`, `.str.replace()`, `int()`",
+        "`.size()`", "`.unique()`",
+    },
+    3: {
+        "`pd.read_csv()`", "`.head()`", "`.drop()`", "`.idxmax()`",
+        "`.idxmin()`, `.sort_index()`, `.describe()`, `.nunique()`, `.notna()`, `.tolist()`, "
+        "`.abs()`, `.columns`, `.max()`, `.min()`, `.str[]`, `int()`",
+    },
+}
+# MERGE: (주 함수, [합칠 함수…]) — 주 함수 자리에 카드 하나로 합친다. 빈도·구간은 주 함수 기준이고,
+# 예시 코드는 주 함수 키로 찾는다.
+MERGE = {
+    1: [
+        ("`.isnull()`", ["`.isna()`"]),
+        ("`.notna()`", ["`.notnull()`"]),
+        ("`.abs()`", ["`abs()`"]),
+        ("`round()`", ["`.round()`"]),
+        ("`int()`", ["`float()`"]),
+        ("`.max()`", ["`.min()`"]),
+        ("`.str[]`", ["`.str.split()`"]),
+        ("`.str.lower()`", ["`.str.upper()`"]),
+        ("`.dt.dayofweek`", ["`.dt.year`", "`.dt.month`", "`.dt.hour`"]),
+        ("`.shape`", ["`.size`"]),
+    ],
+    2: [
+        ("`RandomForestClassifier()`", ["`RandomForestRegressor()`"]),
+        ("`LGBMRegressor()`", ["`LGBMClassifier()`"]),
+        ("`.to_csv()`", ["`pd.DataFrame()`"]),
+        ("`.sum()`", ["`.isnull()`"]),
+        ("`pd.to_datetime()`", ["`.dt.month` / `.dt.year`", "`.dt.day`", "`.dt.dayofweek`", "`.dt.hour`"]),
+        ("`mean_squared_error()`", ["`root_mean_squared_error()`"]),
+        ("`.predict_proba()`", ["`roc_auc_score()`"]),
+    ],
+    3: [
+        ("`.fit()`", ["`smf.ols()`"]),
+        ("`.params`", ["`.pvalues`", "`.rsquared`"]),
+        ("`.pvalue`", ["`.statistic`"]),
+        ("`pd.crosstab()`", ["`stats.chi2_contingency()`"]),
+        ("`.value_counts()`", ["`stats.chisquare()`"]),
+        ("`.std()`", ["`.var()`"]),
+    ],
+}
+
 # 기출 범위 빈도 구간: (제목, 최소 빈도, 처음에 펼칠지)
 TIERS = [("필수", 10, True), ("자주", 3, True), ("가끔", 1, False)]
 
@@ -171,6 +221,37 @@ def row(lineno, freq, mock, func, use, args):
         "use": use,
         "args": split_args(args) if args else [],
     }
+
+
+def apply_overrides(types):
+    """EXCLUDE 카드를 빼고 MERGE 그룹을 주 함수 자리의 카드 하나로 합친다."""
+    for n, t in types.items():
+        for key in ("inside", "outside"):
+            for item in t[key]:
+                item["key"] = item["func"]
+        found = {x["func"] for x in t["inside"] + t["outside"]}
+        missing = (EXCLUDE.get(n, set()) | {f for p, rest in MERGE.get(n, []) for f in [p, *rest]}) - found
+        if missing:
+            raise BuildError(f"작업형{n}: 설정에 있으나 표에 없는 함수 {sorted(missing)}")
+        for key in ("inside", "outside"):
+            items = [x for x in t[key] if x["func"] not in EXCLUDE.get(n, set())]
+            by_func = {x["func"]: x for x in items}
+            drop = set()
+            for primary, rest in MERGE.get(n, []):
+                if primary not in by_func:
+                    continue
+                main = by_func[primary]
+                others = [by_func[f] for f in rest if f in by_func]
+                if len(others) != len(rest):
+                    raise BuildError(f"작업형{n}: {primary} 병합 대상이 같은 표에 없음")
+                if any(o["freq"] > main["freq"] for o in others):
+                    raise BuildError(f"작업형{n}: {primary} 빈도가 병합 그룹 최대가 아님")
+                main["func"] = " / ".join([primary, *rest])
+                main["use"] += " · " + ", ".join(f"{o['func']} {o['freq']}문제" for o in others)
+                main["args"] += [a for o in others for a in o["args"] if a not in main["args"]]
+                main["mock"] = max([main["mock"], *(o["mock"] for o in others)])
+                drop.update(rest)
+            t[key] = [x for x in items if x["key"] not in drop]
 
 
 def parse_examples(md_text):
@@ -357,8 +438,7 @@ def type_page(t, types):
   <p class="prac-vars"><span class="prac-vars-label">예시 변수</span>{inline(t["guide"])}</p>
 
   <section class="prac-section">
-    <h2 class="prac-h2">모듈</h2>
-    <ul class="prac-modules">{modules}</ul>
+    <details class="prac-tier"><summary><span class="prac-tier-name">모듈</span><span class="prac-tier-range">import {len(t["modules"])}개</span></summary><ul class="prac-modules">{modules}</ul></details>
   </section>
 
   <section class="prac-section">
@@ -418,7 +498,7 @@ def hub_page(types):
     기출 풀이에 나온 함수인지와 몇 문제에서 쓰였는지 순서로 정렬했습니다.
   </p>
   <ol class="hub-list">{"".join(cards)}</ol>
-  <details class="prac-legend" open>
+  <details class="prac-legend">
     <summary>읽는 법</summary>
     <dl>{legend_html}</dl>
   </details>
@@ -467,7 +547,7 @@ def attach_examples(types, examples, guides):
             errors.append(f"예시: 작업형{n}의 '> 변수:' 안내가 없음")
         t["guide"] = guides.get(n, "")
         for item in t["inside"] + t["outside"]:
-            key = (n, item["func"])
+            key = (n, item["key"])
             code = examples.get(key)
             if code is None:
                 errors.append(f"예시 없음: 작업형{n} {item['func']}")
@@ -497,6 +577,7 @@ def attach_examples(types, examples, guides):
 def build():
     try:
         types = parse(SRC.read_text(encoding="utf-8"))
+        apply_overrides(types)
         examples, guides = parse_examples(EXAMPLES.read_text(encoding="utf-8"))
         ex_errors, ex_warnings = attach_examples(types, examples, guides)
         if ex_errors:
