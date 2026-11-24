@@ -463,6 +463,12 @@ RandomForestClassifier(random_state=0)
 RandomForestRegressor(random_state=0)  # 회귀
 ```
 
+### `LinearRegression()`
+```python
+model = LinearRegression()
+model.fit(X_tr, y_tr)  # 트리 모델과 검증 점수 비교
+```
+
 ### `.sum()`
 ```python
 train.isnull().sum()  # 열별 결측 개수
@@ -735,6 +741,12 @@ ci.low, ci.high
 ```python
 train = df.iloc[:30]   # 앞 30행은 학습
 test = df.iloc[30:]
+```
+
+### `.dropna()`
+```python
+df = df.dropna(subset=['점수'])  # 결측 행 빼고 검정
+df['점수'].isnull().sum()  # 결측 개수 확인
 ```
 
 ### `.llf`

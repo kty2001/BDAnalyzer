@@ -24,7 +24,7 @@ EXAMPLES = ROOT / "data" / "practical_examples.md"
 HUB = ROOT / "pages" / "practical.html"
 OUT_DIR = ROOT / "pages" / "practical"
 
-SOURCE_NOTE = "출처: 코딩팡(code.sideonai.com) 공개 문제의 예시 답안을 2026-11-22 기준으로 집계"
+SOURCE_NOTE = "출처: 코딩팡(code.sideonai.com) 공개 문제·실전 모의고사 1~3회의 예시 답안을 2026-11-24 기준으로 집계"
 
 # 유형별 한 줄 설명 (직접 작성)
 TYPE_INTRO = {
@@ -64,6 +64,7 @@ MERGE = {
         ("`.str.lower()`", ["`.str.upper()`"]),
         ("`.dt.dayofweek`", ["`.dt.year`", "`.dt.month`", "`.dt.hour`"]),
         ("`.shape`", ["`.size`"]),
+        ("`.idxmax()`", ["`.idxmin()`"]),
     ],
     2: [
         ("`RandomForestClassifier()`", ["`RandomForestRegressor()`"]),
@@ -81,6 +82,7 @@ MERGE = {
         ("`pd.crosstab()`", ["`stats.chi2_contingency()`"]),
         ("`.value_counts()`", ["`stats.chisquare()`"]),
         ("`.std()`", ["`.var()`"]),
+        ("`.dropna()`", ["`.isnull()`"]),
     ],
 }
 
@@ -157,14 +159,13 @@ def parse(md_text):
     for lineno, line in enumerate(md_text.splitlines(), 1):
         if line.startswith("## 부록"):
             break
-        m = re.match(r"## 작업형(\d): (.+?) \(노선도·세트 (\d+)문제, 모의 (\d+)문제\)", line)
+        m = re.match(r"## 작업형(\d): (.+?) \((\d+)문제\)", line)
         if m:
             n = int(m.group(1))
             cur = types[n] = {
                 "n": n,
                 "title": m.group(2),
                 "count": int(m.group(3)),
-                "mock": int(m.group(4)),
                 "modules": [],
                 "inside": [],
                 "outside": [],
@@ -201,22 +202,19 @@ def parse(md_text):
         if sub == "modules":
             cur["modules"].append({"name": cells[0], "imp": cells[1], "freq": cells[2]})
         elif sub == "inside":
-            freq, mock, func, use, args = cells
-            cur["inside"].append(row(lineno, freq, mock, func, use, args))
+            freq, func, use, args = cells
+            cur["inside"].append(row(lineno, freq, func, use, args))
         else:
             freq, func, use, args, _problems = cells  # 쓰인 문제 열은 버린다
-            cur["outside"].append(row(lineno, freq, "-", func, use, args))
+            cur["outside"].append(row(lineno, freq, func, use, args))
     return types
 
 
-def row(lineno, freq, mock, func, use, args):
+def row(lineno, freq, func, use, args):
     if not freq.isdigit():
         raise BuildError(f"{lineno}행: 빈도가 숫자가 아님 {freq!r}")
-    if mock != "-" and not mock.isdigit():
-        raise BuildError(f"{lineno}행: 모의 칸이 숫자/'-'가 아님 {mock!r}")
     return {
         "freq": int(freq),
-        "mock": 0 if mock == "-" else int(mock),
         "func": func,
         "use": use,
         "args": split_args(args) if args else [],
@@ -249,7 +247,6 @@ def apply_overrides(types):
                 main["func"] = " / ".join([primary, *rest])
                 main["use"] += " · " + ", ".join(f"{o['func']} {o['freq']}문제" for o in others)
                 main["args"] += [a for o in others for a in o["args"] if a not in main["args"]]
-                main["mock"] = max([main["mock"], *(o["mock"] for o in others)])
                 drop.update(rest)
             t[key] = [x for x in items if x["key"] not in drop]
 
@@ -356,7 +353,6 @@ def func_card(item, total, outside=False):
         if item["args"]
         else ""
     )
-    mock = f'<span class="prac-mock">모의 {item["mock"]} · 추정</span>' if item["mock"] else ""
     return (
         f'<li class="prac-card{" prac-card-out" if outside else ""}">'
         '<div class="prac-card-head">'
@@ -366,7 +362,7 @@ def func_card(item, total, outside=False):
         f'<div class="prac-bar" title="{total}문제 중 {item["freq"]}문제 ({pct}%)"><span style="width:{max(pct, 2)}%"></span></div>'
         f'<p class="prac-use">{inline(item["use"])}</p>'
         f'{code_html(item["example"])}'
-        f"{args}{mock}"
+        f"{args}"
         "</li>"
     )
 
@@ -474,10 +470,9 @@ def hub_page(types):
             "</li>"
         )
     legend = [
-        ("빈도", f"예시 답안 {total}개 가운데 그 함수를 쓴 문제 수. 한 문제 안에서 여러 번 써도 1번으로 센다. 막대는 그 유형 전체 문제 대비 비율."),
+        ("빈도", f"노선도·실전 세트·모의고사 예시 답안 {total}개 가운데 그 함수를 쓴 문제 수. 한 문제 안에서 여러 번 써도 1번으로 센다. 막대는 그 유형 전체 문제 대비 비율."),
         ("기출 범위", "실제 기출 풀이에 나왔던 함수. 먼저 익힐 대상이다."),
         ("기출 밖", "기출 풀이에는 없던 함수. 고득점을 노릴 때 보는 심화 범위."),
-        ("모의 · 추정", "실전 모의고사 12문제는 답안이 공개되지 않아, 문제 내용으로 추정한 사용 횟수."),
         ("표기", "<code>pd</code>=pandas, <code>np</code>=numpy, <code>stats</code>=scipy.stats, <code>smf</code>=statsmodels.formula.api. 앞에 <code>.</code>이 붙으면 객체의 메소드·속성."),
     ]
     legend_html = "".join(

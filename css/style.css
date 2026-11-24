@@ -1710,16 +1710,6 @@ a:hover {
   overflow-wrap: anywhere;
 }
 
-.prac-mock {
-  display: inline-block;
-  margin-top: 6px;
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  border: 1px dashed var(--border);
-  border-radius: 999px;
-  padding: 0 7px;
-}
-
 /* 허브 */
 .prac-hub-title {
   font-weight: 700;
